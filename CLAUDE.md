@@ -249,7 +249,7 @@ python -m py_compile backend/*.py scripts/*.py
 uv pip sync -p .venv/Scripts/python.exe backend/requirements-dev.lock
 #   or without uv: ./.venv/Scripts/python.exe -m pip install --require-hashes -r backend/requirements-dev.lock
 
-# Backend tests (2026-12-31): 1,942 passed, 0 skipped, with a disposable mongo:7
+# Backend tests (2026-12-31, v1.1.0): 1,956 passed, 0 skipped, with a disposable mongo:7
 # (MONGODB_TEST_URL=mongodb://localhost:PORT/novaflow_pytest - it must name a
 # database) AND NOVAFLOW_REQUIRE_INTEGRATION=1. Without MongoDB those tests
 # skip, and a skip is NOT a pass. Earlier counts: docs/history/CLAUDE_HISTORY.md.
@@ -353,6 +353,8 @@ Security configuration (Phase 3, all via `backend/config.py`):
 | `MAX_UPLOAD_BYTES` | No | `104857600` (100 MiB) |
 | `ALLOWED_VIDEO_EXTENSIONS` | No | `mp4,mov,avi,webm,mkv` |
 | `SELF_HOSTED_STORAGE` | No | `false`: production refuses `S3_ENDPOINT_URL`. `true` (ADR 0029, demo profile) allows a private-host endpoint and an https/loopback public endpoint |
+| `MAX_JOB_SECONDS` | No | `7200`: an analysis past this is stopped (ADR 0035; demo 900) |
+| `GUEST_SESSIONS_PER_CLIENT` | No | `3` a day (IPv6 by /64) |
 | `S3_BUCKET_NAME` | **Yes in production** (Phase 5; validated against the S3 naming rules) | `novaflow-media` in development — a placeholder nobody owns, and **refused in production** |
 
 Pre-existing application configuration:
@@ -826,6 +828,7 @@ assistive-technology checks. **Never** tag, release or add a LICENSE without
 explicit owner approval; never relabel a Mock-tested capability (Bedrock
 analysis) as verified.
 
+**Approved 2026-12-31:** the tag and release `v1.1.0`, once its checks passed.
 **Approved 2026-12-26:** Apache-2.0 (`LICENSE`, `NOTICE`), the repository name
 `NovaFlow` (was `Amazon_Nova_Project`; never recreate the old name) and the tag
 `v1.0.0`. Any later licence change, tag or release needs new approval.
@@ -897,14 +900,20 @@ only. **Never**:
 
 ### 11.0.18 Live demo without an account (2026-12-31)
 
-ADR 0034. `guest.py`, `/demo`, `GUEST_ACCESS` (off by default),
+ADRs 0034 and 0035, `docs/operations/HOSTING_COMPARISON.md`. `guest.py`, `/demo`, `GUEST_ACCESS` (off by default),
 `demo_session.py local --guest`, `scripts/guest_demo_check.py`. **Never**:
 - add a guest budget or an unlisted write without a test in `test_guest.py`;
 - let any path start an analysis for a guest without `guest.charge` (upload with
   `start_analysis` once did);
 - turn guest access on at an address open to anyone without the owner's
   approval of the host and its cost;
-- mix the live demo with the replay, or label either as the other;
+- mix the live demo with the replay, or label either as the other. The public
+  page has the **interactive replay**; the **local live demo** runs the models;
+  a **hosted live demo** does not exist;
+- import a non-standard package in `demo_session.py`, `build_context.py` or
+  `init_local_env.py`: visitors have only Docker and Python (a test checks);
+- tune against `scripts/advert_evaluation_v2.py` clips: they are held out;
+- let `security.yml` pass on an advisory that has not been assessed;
 - let FFmpeg guess an input's format from an untrusted file:
   `extractor.CONTAINERS` is the allowlist (D-018).
 

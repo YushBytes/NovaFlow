@@ -157,11 +157,12 @@
           <table>
             <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Basis</th></tr></thead>
             <tbody>
-              <tr><td>Rule violations in adverts</td><td class="data">12 of 12 found, 0 false alarms</td><td>10 synthetic adverts. One violation, missed earlier, prompted a fix; the other 11 are unseen evidence</td></tr>
+              <tr><td>Rule violations, harder unseen clips</td><td class="data">P 0.87 · R 0.95 · F1 0.91</td><td>27 synthetic clips, 21 violations: 20 found, 1 missed. All 3 false alarms are look-alikes</td></tr>
+              <tr><td>Rule violations, development adverts</td><td class="data">12 of 12 found, 0 false alarms</td><td>10 synthetic adverts, used while building the app</td></tr>
               <tr><td>One rival brand in photographs</td><td class="data">P 0.86 · R 1.00 · F1 0.92</td><td>34 licensed real photographs (3 false alarms, 0 misses)</td></tr>
-              <tr><td>Verdict after a correction</td><td class="data">15 of 16 right</td><td>right, too short and chained corrections. The wrong one was a false failure, since fixed</td></tr>
-              <tr><td>Time for a 6 s / 18 s advert</td><td class="data">about 1¼ min / 4½–5½ min</td><td>Ryzen 5 5600H laptop, integrated GPU</td></tr>
-              <tr><td>Automated tests</td><td class="data">2,323 passed</td><td>GitHub Actions on every push</td></tr>
+              <tr><td>Verdict after a correction</td><td class="data">22 of 23 right</td><td>right, too short and chained corrections. The wrong one was a false failure, since fixed</td></tr>
+              <tr><td>Time for a 6 s / 18 s advert</td><td class="data">about 1¼ min / 4½–5½ min</td><td>Ryzen 5 5600H laptop, Radeon RX 5500M 4 GB</td></tr>
+              <tr><td>Automated tests</td><td class="data">2,344 different tests</td><td>GitHub Actions on every push. They use a scripted model and do not measure AI accuracy</td></tr>
             </tbody>
           </table>
         </div>
@@ -211,7 +212,8 @@ docker compose up --build -d       # then open http://localhost:3000</code></pre
       <div class="prose">
         <p><span class="status">Not hosted online. No live session is scheduled.</span></p>
         <p>This page, “Try me” and the recording are always available. The full application needs a local AI model, so it runs on the developer's own machine. It can be opened for named reviewers in a timed session: access needs a one-time code sent to an invited email address and a single-use invitation, and then a NovaFlow account. Sessions are built to use an isolated demo database and storage, and to end automatically. None has been held yet.</p>
-        <p>To request one, contact the author through <a href="https://github.com/YushBytes">GitHub</a>. The recording and screenshots above show the real application.</p>
+        <p>You can also run the live demo yourself: after the steps above, <code>python scripts/demo_session.py local --guest</code> checks your own short clip with the real models at <code>localhost:8080/demo</code>, without an account.</p>
+        <p>To request a session, contact the author through <a href="https://github.com/YushBytes">GitHub</a>. The recording and screenshots above show the real application.</p>
       </div>
     </div>
   </section>
@@ -223,7 +225,7 @@ docker compose up --build -d       # then open http://localhost:3000</code></pre
     <p>Designed and built by <a href="https://github.com/YushBytes">YushBytes</a>.</p>
     <p>Source available on <a href="https://github.com/YushBytes/NovaFlow">GitHub</a> under the <a href="https://github.com/YushBytes/NovaFlow/blob/main/LICENSE">Apache License 2.0</a>.</p>
     <p>Typefaces: Newsreader (© The Newsreader Project Authors) and IBM Plex (© IBM Corp.), both under the SIL Open Font License 1.1; licences in <a href="fonts/OFL-Newsreader.txt">fonts/</a>. Screens and recordings: the NovaFlow application, with synthetic footage made by the project.</p>
-    <p>Page updated 2026-12-26. The live-app status above is maintained by hand; it is not a live health check.</p>
+    <p>Page updated 2026-12-31. The live-app status above is maintained by hand; it is not a live health check.</p>
   </div>
 </footer>
 </body>

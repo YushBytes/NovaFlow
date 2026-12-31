@@ -84,11 +84,14 @@ exact on that set.
 Evaluation uses adverts made for the purpose and licensed photographs, scored by
 scripts, with raw outputs kept in [evaluation/](evaluation/):
 
-- 10 adverts, 12 violations: 12 found, no false alarm. One clip prompted a fix,
-  so 11 count as unseen. With so few events, the 95% interval still starts at 0.76.
+- **27 harder clips, 21 violations, frozen before the first run:** 20 found, 1
+  missed, 3 false alarms. Precision 0.87, recall 0.95. All three false alarms are
+  look-alikes: a similar name, a similar logo, a similar claim.
+- 10 adverts used during development, 12 violations: 12 found, no false alarm.
+  With so few events, the 95% interval still starts at 0.76.
 - 34 photographs, one rival brand: precision 0.86, recall 1.00. The three false
   alarms had no readable name, so each asks for confirmation.
-- 16 correction verdicts: 15 right, including corrections made to fail.
+- 23 correction verdicts: 22 right, including corrections made to fail.
 
 Method and every known miss: [quality report](quality/PRODUCT_QUALITY_REPORT.md).
 

@@ -13,15 +13,16 @@ settings or visibility, history rewrites.
 
 ## Current checkpoint
 
-- **Live demo and repository pass (2026-12-31).** Visitors can run the real
-  models without an account (ADR 0034): built, tested and checked end to end on
-  this laptop; hosted nowhere. D-018 fixed (a script renamed `.mp4`). Added
-  CHANGELOG, SECURITY, CONTRIBUTING and a troubleshooting guide; history moved
-  from `CLAUDE.md` to `docs/history/`. **Waiting for the owner:** a host and
-  budget for the live demo, the `v1.1.0` tag, and GitHub's private vulnerability
-  reporting switch.
-  Evidence: backend 1,942 passed; Vitest 315; mocked browser 64 passed, 2
-  skipped; 8 real-model tests; `scripts/guest_demo_check.py` 0 failures.
+- **v1.1.0 release closure (2026-12-31).** Guest live demo on your own computer
+  (ADR 0034), fair limits and measured speed-ups (ADR 0035), a second held-out
+  evaluation set, hosting comparison (`docs/operations/HOSTING_COMPARISON.md`).
+  The owner approved the `v1.1.0` tag and release, once checks passed, and private
+  vulnerability reporting (now on). **There is no public live AI hosting.**
+  **Waiting for the owner:** a host and monthly budget for it.
+  Evidence: backend 1,956 passed, 0 skipped; Vitest 315; mocked browser 64 passed,
+  2 skipped; 8 real-model tests; `guest_demo_check.py` 0 failures; probes 52/52 and
+  28/28. New held-out set: precision 0.87, recall 0.95; look-alikes are the weak
+  spot. **Do not tune on `advert_evaluation_v2.py`.**
 
 - **Portfolio closure (2026-12-26).** README rebuilt to the owner's template with
   a demo GIF; `docs/ENGINEERING_OVERVIEW.md` added; stale documents marked

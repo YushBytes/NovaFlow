@@ -15,14 +15,20 @@ https://github.com/user-attachments/assets/a4415b60-b419-4c2a-a73d-d295afca2826
 *The advert and both brands are invented, and the narrator is an AI voice. The
 results come from a real saved run, with waiting cut.*
 
-**Live demo:** [project page](https://yushbytes.github.io/NovaFlow/) ·
-[**Try me**: review a sample advert, no account](https://yushbytes.github.io/NovaFlow/try.html) ·
-[full recording, 1 min 52 s](https://yushbytes.github.io/NovaFlow/#recording)
+| Try it | What happens |
+| :-- | :-- |
+| [**Interactive replay**](https://yushbytes.github.io/NovaFlow/try.html), in the browser | Click through saved results of real runs. No AI runs while you click |
+| [Local live demo](#local-live-demo-on-your-own-clip), on your computer | The real models check your own short clip |
+| Hosted live demo | **Not available yet** ([options and costs](docs/operations/HOSTING_COMPARISON.md)) |
 
-"Try me" replays saved results of real local-AI runs; nothing is analysed while
-you click. To check **your own clip with the models running live**, start the
-[live demo](#live-demo-on-your-own-clip) on your computer. The application is not
-hosted yet.
+More: [project page](https://yushbytes.github.io/NovaFlow/) ·
+[recording of the app, 1 min 52 s](https://yushbytes.github.io/NovaFlow/#recording)
+
+**What makes it hard:** a small local model notices things but is often sure of
+the wrong ones. NovaFlow treats its answer as a claim. Exact wording must be
+confirmed by text recognition, anything it could not check is never shown as
+passed, and a correction counts only when a second analysis of the new video
+agrees.
 
 ## Features
 
@@ -101,7 +107,7 @@ Every optional setting is explained in [`.env.example`](.env.example).
 A 6-second advert takes about 71 seconds on the test laptop, and an 18-second
 one takes 4.5 to 5.5 minutes.
 
-### Live demo on your own clip
+### Local live demo on your own clip
 
 No account needed. Pick a ready-made policy, upload a clip of up to 15 seconds,
 approve a correction and see it checked again:
@@ -164,22 +170,30 @@ default, and has **never been run against the live service**.
 
 ## Measured Results
 
-Real local model runs on one laptop (Ryzen 5 5600H, 15 GB RAM, integrated
-GPU). The sets are small: read them as evidence of behaviour, not as an
+Real local model runs on one laptop (Ryzen 5 5600H, 15 GB RAM, Radeon
+RX 5500M 4 GB). The sets are small: read them as evidence of behaviour, not as an
 accuracy guarantee.
 
 | Check | Result |
 | :-- | :-- |
-| 10 synthetic adverts, 12 violations | 12 found, 0 false alarms. One had been missed and prompted a fix, so 11 count as unseen |
-| One rival brand in 34 licensed photographs | Precision 0.86, recall 1.00 (95% intervals 0.65-0.95 and 0.82-1.00) |
-| Verdicts after a correction | 15 of 16 right; the wrong one, a false failure, is fixed |
+| **27 harder clips, 21 violations**, frozen before the first run | 20 found, 1 missed, 3 false alarms. Precision 0.87 (95% interval 0.68-0.95), recall 0.95 (0.77-0.99), F1 0.91 |
+| 10 adverts used during development, 12 violations | 12 found, 0 false alarms |
+| One rival brand in 34 licensed photographs (24 December) | Precision 0.86, recall 1.00 (95% intervals 0.65-0.95 and 0.82-1.00) |
+| Verdicts after a correction | 22 of 23 right; the wrong one, a false failure, is fixed |
+
+All adverts are synthetic, with invented brands. **The weak spot is look-alikes:**
+the three false alarms are a similar name, a similar logo and a similar claim.
+The miss was a wordless logo shown for half a second.
 
 Three kinds of evidence are kept apart:
 
 - **Real AI evaluation:** the table above.
   [Method and every known miss](docs/quality/PRODUCT_QUALITY_REPORT.md).
-- **Automated tests:** 2,361 pass on every push. They check the software with a
-  scripted model, so they say nothing about AI accuracy.
+- **Automated tests:** 2,344 different tests run on every push: 1,956 backend,
+  315 frontend and 73 browser. Some run twice (two Python versions, two Node
+  versions, two screen sizes) and are counted once. They use a scripted model, so
+  they say nothing about AI accuracy. Eight more need the real models and run
+  only on a developer's computer.
 - **"Try me":** a replay of [saved real results](site/media/try/run.json).
 
 ## Security and Reliability
@@ -202,7 +216,7 @@ Docker Compose runs everything on one machine. For a server, follow the
 [runbook](docs/operations/DEPLOYMENT_RUNBOOK.md): checks before starting,
 backup, restore and rollback. Hosting needs a machine that can hold a 3.4 GB
 vision model, which no free service offers reliably
-([comparison](docs/operations/ZERO_COST_DEPLOYMENT_FEASIBILITY.md)). Something
+([options and costs](docs/operations/HOSTING_COMPARISON.md)). Something
 not working? See [troubleshooting](docs/operations/TROUBLESHOOTING.md).
 
 ## Running the Tests
@@ -222,13 +236,15 @@ MongoDB tests, real-model tests and running parts by hand:
 - **It assists a reviewer; it does not certify.** No issues means nothing was
   detected in the frames it looked at.
 - A logo without readable text that shows for less than a second can be missed.
-- The 4B model confuses look-alike products, so those findings ask for
-  confirmation. Marked regions are approximate.
+- **It confuses look-alikes:** 3 of 4 in the latest test were reported. Most ask
+  for confirmation, but not always. Marked regions are approximate, more so for
+  moving items.
 - It is slow on a laptop and analyses one video at a time.
 - Speech and guideline search work in English only.
 - Corrections cover a region with hard edges; they do not repaint the picture.
 - There is no email service, so addresses are not verified.
-- The application is not deployed, and no cloud path has been tested live.
+- The application is not hosted: there is no public live AI demo. No cloud path,
+  Amazon Nova included, has been tested live.
 
 ## Folder Structure
 

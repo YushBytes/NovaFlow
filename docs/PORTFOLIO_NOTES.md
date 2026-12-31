@@ -21,16 +21,19 @@ Pick three to five. Replace "Built" with what you actually did ("Designed",
 - Built a video-review pipeline (FastAPI, MongoDB, FFmpeg) that runs a 4B
   vision model, text recognition and speech transcription on one laptop, with
   no per-video cost.
-- Combined model findings with exact text matching and scene detection. On 10
-  synthetic adverts with 12 violations it finds all 12 with no false alarms,
-  after fixing the one earlier miss ([results](quality/PRODUCT_QUALITY_REPORT.md)).
+- Combined model findings with exact text matching and scene detection. On 27
+  unseen synthetic clips it found 20 of 21 violations with 3 false alarms
+  (precision 0.87, recall 0.95) ([results](quality/PRODUCT_QUALITY_REPORT.md)).
+- Built that test set to be hard and froze it before the first run. It showed the
+  main weakness: look-alike names, logos and claims.
 - Built a correction workflow in which nothing changes without approval of that
   exact version, the original is never modified, and only a second analysis of
   the new video can report an issue as gone.
 - Designed a job queue on MongoDB with leases and fencing tokens: a worker
   killed mid-analysis is replaced and the job finishes.
-- Covered it with 2,361 automated tests, including real MongoDB, FFmpeg and
-  browser journeys, in nine CI jobs.
+- Covered it with 2,344 different automated tests, including real MongoDB, FFmpeg
+  and browser journeys, in nine CI jobs. (Counted once each; several run on two
+  versions or screen sizes.)
 
 ## In one minute
 
@@ -76,10 +79,12 @@ database query, and somebody else's id answers 404. Uploads are signed for one
 key and size. Invitations and recovery links are single-use and stored only as
 digests. Text from documents or video is data and never chooses a tool.
 
-**What is weak?** Small evaluation sets. One frame per second for anything that
-is not text. A 4B model that confuses look-alike cans. One laptop, one job at a
-time. The Amazon Nova path is written and contract-tested but has never been
-run against the real service, so say exactly that.
+**What is weak?** Look-alikes: 3 of 4 similar names, logos and claims were
+reported in the latest test. The close-up check uses the same model, so it is not
+independent. Evaluation sets are small and synthetic. One frame per second for
+anything that is not text. One laptop, one job at a time. The Amazon Nova path is
+written and contract-tested but has never been run against the real service, so
+say exactly that.
 
 ## Do not claim
 
