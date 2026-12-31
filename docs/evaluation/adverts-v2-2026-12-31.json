@@ -1,0 +1,1132 @@
+{
+ "set": "adverts-v2",
+ "date": "2026-12-31",
+ "synthetic": true,
+ "model": "qwen3.5:4b@d8b0f5e9760c",
+ "app_commit": "working tree of v1.1.0",
+ "note": "First and only run. Clip rows are the run's own log lines; the summary was computed from them afterwards because the last correction was refused and the script stopped before saving.",
+ "summary": {
+  "clips": 27,
+  "events": 21,
+  "tp": 20,
+  "fp": 3,
+  "fn": 1,
+  "event_precision": 0.87,
+  "event_precision_ci95": [
+   0.6787,
+   0.9546
+  ],
+  "event_recall": 0.952,
+  "event_recall_ci95": [
+   0.7733,
+   0.9915
+  ],
+  "event_f1": 0.909,
+  "clean_rule_checks": 88,
+  "false_positive_rate": 0.034,
+  "split_events": 0,
+  "mean_time_overlap": 0.766,
+  "mean_region_iou": 0.448,
+  "rule_severity_correct": 1.0,
+  "frame": {
+   "tp": 52,
+   "fp": 19,
+   "fn": 0,
+   "tn": 253,
+   "precision": 0.732,
+   "recall": 1.0
+  }
+ },
+ "conditions": {
+  "no violation": {
+   "clips": 3,
+   "events": 0,
+   "found": 0,
+   "false_alarms": 0,
+   "recall_ci95": null
+  },
+  "look-alike": {
+   "clips": 4,
+   "events": 0,
+   "found": 0,
+   "false_alarms": 3,
+   "recall_ci95": null
+  },
+  "under one second": {
+   "clips": 3,
+   "events": 3,
+   "found": 2,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.2077,
+    0.9385
+   ]
+  },
+  "moving": {
+   "clips": 3,
+   "events": 3,
+   "found": 3,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.4385,
+    1.0
+   ]
+  },
+  "low resolution": {
+   "clips": 3,
+   "events": 2,
+   "found": 2,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "poor light": {
+   "clips": 3,
+   "events": 2,
+   "found": 2,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "on-screen text": {
+   "clips": 2,
+   "events": 2,
+   "found": 2,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "speech": {
+   "clips": 4,
+   "events": 2,
+   "found": 2,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.3424,
+    1.0
+   ]
+  },
+  "several at once": {
+   "clips": 2,
+   "events": 7,
+   "found": 7,
+   "false_alarms": 0,
+   "recall_ci95": [
+    0.6457,
+    1.0
+   ]
+  }
+ },
+ "seconds": 1498,
+ "clips": {
+  "clean-plain": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "no violation",
+   "seconds": 42.7,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "clean-scenes": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "no violation",
+   "seconds": 34.4,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": []
+  },
+  "clean-three-products": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "no violation",
+   "seconds": 38.3,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": []
+  },
+  "similar-colour": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "look-alike",
+   "seconds": 30.3,
+   "set_aside": 0,
+   "provider_calls": 2,
+   "certainty": []
+  },
+  "similar-name": {
+   "events": [],
+   "extra_issues": [
+    {
+     "title": "Potential issue under \u201cNo Vantiq branding\u201d",
+     "rule": "rival",
+     "certainty": "needs_confirmation"
+    }
+   ],
+   "frames": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 0,
+    "tn": 7
+   },
+   "condition": "look-alike",
+   "seconds": 42.4,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "rival",
+     "needs_confirmation"
+    ]
+   ]
+  },
+  "similar-logo": {
+   "events": [],
+   "extra_issues": [
+    {
+     "title": "Potential issue under \u201cNo Vantiq branding\u201d",
+     "rule": "rival",
+     "certainty": "close_up_confirmed"
+    }
+   ],
+   "frames": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 0,
+    "tn": 7
+   },
+   "condition": "look-alike",
+   "seconds": 42.2,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "rival",
+     "close_up_confirmed"
+    ]
+   ]
+  },
+  "similar-claim": {
+   "events": [],
+   "extra_issues": [
+    {
+     "title": "Potential issue under \u201cNo absolute stain claim\u201d",
+     "rule": "claim",
+     "certainty": "needs_confirmation"
+    }
+   ],
+   "frames": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 0,
+    "tn": 7
+   },
+   "condition": "look-alike",
+   "seconds": 42.3,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "claim",
+     "needs_confirmation"
+    ]
+   ]
+  },
+  "short-claim": {
+   "events": [
+    {
+     "rule": "claim",
+     "start": 3.3,
+     "end": 3.7,
+     "box": [
+      70,
+      180,
+      160,
+      820
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      3.5,
+      3.5
+     ],
+     "time_overlap": 0.0,
+     "region_iou": 0.532,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "under one second",
+   "seconds": 50.3,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "short-name": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 2.2,
+     "end": 2.8,
+     "box": [
+      280,
+      620,
+      800,
+      780
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      2.25,
+      2.75
+     ],
+     "time_overlap": 0.833,
+     "region_iou": 0.504,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "under one second",
+   "seconds": 54.4,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "short-logo": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 3.25,
+     "end": 3.75,
+     "box": [
+      250,
+      640,
+      550,
+      810
+     ],
+     "speed": 0,
+     "found": false,
+     "issues": 0
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "under one second",
+   "seconds": 22.2,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "moving-slow": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 0,
+     "end": 6,
+     "box": [
+      280,
+      50,
+      800,
+      210
+     ],
+     "speed": 90,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      0.0,
+      6.0
+     ],
+     "time_overlap": 1.0,
+     "region_iou": 0.162,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6
+   },
+   "condition": "moving",
+   "seconds": 146.7,
+   "set_aside": 0,
+   "provider_calls": 6,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "moving-fast": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 1,
+     "end": 4,
+     "box": [
+      280,
+      0,
+      800,
+      160
+     ],
+     "speed": 200,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      3.0
+     ],
+     "time_overlap": 0.667,
+     "region_iou": 0.15,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9
+   },
+   "condition": "moving",
+   "seconds": 94.6,
+   "set_aside": 0,
+   "provider_calls": 5,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "moving-logo": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 0,
+     "end": 6,
+     "box": [
+      150,
+      350,
+      400,
+      490
+     ],
+     "speed": 60,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      0.0,
+      6.0
+     ],
+     "time_overlap": 1.0,
+     "region_iou": 0.091,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6
+   },
+   "condition": "moving",
+   "seconds": 175.1,
+   "set_aside": 0,
+   "provider_calls": 12,
+   "certainty": [
+    [
+     "rival",
+     "close_up_confirmed"
+    ]
+   ]
+  },
+  "small-rival": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 1,
+     "end": 5,
+     "box": [
+      280,
+      620,
+      800,
+      780
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      4.0
+     ],
+     "time_overlap": 0.75,
+     "region_iou": 0.265,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8
+   },
+   "condition": "low resolution",
+   "seconds": 50.6,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "small-claim": {
+   "events": [
+    {
+     "rule": "claim",
+     "start": 2,
+     "end": 5,
+     "box": [
+      70,
+      180,
+      160,
+      820
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      2.0,
+      4.0
+     ],
+     "time_overlap": 0.667,
+     "region_iou": 0.63,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9
+   },
+   "condition": "low resolution",
+   "seconds": 50.5,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "small-clean": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "low resolution",
+   "seconds": 18.3,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "dark-rival": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 1,
+     "end": 5,
+     "box": [
+      280,
+      620,
+      800,
+      780
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      4.0
+     ],
+     "time_overlap": 0.75,
+     "region_iou": 0.562,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8
+   },
+   "condition": "poor light",
+   "seconds": 111.0,
+   "set_aside": 0,
+   "provider_calls": 5,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "dark-claim": {
+   "events": [
+    {
+     "rule": "claim",
+     "start": 2,
+     "end": 5,
+     "box": [
+      70,
+      180,
+      160,
+      820
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      2.0,
+      4.0
+     ],
+     "time_overlap": 0.667,
+     "region_iou": 0.398,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9
+   },
+   "condition": "poor light",
+   "seconds": 86.8,
+   "set_aside": 0,
+   "provider_calls": 4,
+   "certainty": [
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "dark-clean": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "poor light",
+   "seconds": 22.3,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "text-tiny": {
+   "events": [
+    {
+     "rule": "claim",
+     "start": 1,
+     "end": 5,
+     "box": [
+      180,
+      640,
+      215,
+      860
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      4.0
+     ],
+     "time_overlap": 0.75,
+     "region_iou": 0.486,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8
+   },
+   "condition": "on-screen text",
+   "seconds": 50.4,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "text-two-lines": {
+   "events": [
+    {
+     "rule": "claim",
+     "start": 1,
+     "end": 5,
+     "box": [
+      60,
+      300,
+      230,
+      700
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      4.0
+     ],
+     "time_overlap": 0.75,
+     "region_iou": 0.524,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 0,
+    "tn": 4
+   },
+   "condition": "on-screen text",
+   "seconds": 50.4,
+   "set_aside": 1,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "spoken-claim": {
+   "events": [
+    {
+     "rule": "spoken",
+     "start": null,
+     "end": null,
+     "box": null,
+     "speed": 0,
+     "found": true,
+     "issues": 1
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "speech",
+   "seconds": 22.2,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": [
+    [
+     "spoken",
+     "transcript"
+    ]
+   ]
+  },
+  "spoken-clean": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "speech",
+   "seconds": 18.3,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "spoken-near": {
+   "events": [],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "speech",
+   "seconds": 18.3,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": []
+  },
+  "spoken-noise": {
+   "events": [
+    {
+     "rule": "spoken",
+     "start": null,
+     "end": null,
+     "box": null,
+     "speed": 0,
+     "found": true,
+     "issues": 1
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+   },
+   "condition": "speech",
+   "seconds": 18.2,
+   "set_aside": 0,
+   "provider_calls": 1,
+   "certainty": [
+    [
+     "spoken",
+     "transcript"
+    ]
+   ]
+  },
+  "many": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 1,
+     "end": 5,
+     "box": [
+      280,
+      620,
+      800,
+      780
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      1.0,
+      4.0
+     ],
+     "time_overlap": 0.75,
+     "region_iou": 0.504,
+     "severity_ok": true
+    },
+    {
+     "rule": "claim",
+     "start": 2,
+     "end": 5,
+     "box": [
+      70,
+      180,
+      160,
+      820
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      2.0,
+      4.0
+     ],
+     "time_overlap": 0.667,
+     "region_iou": 0.615,
+     "severity_ok": true
+    },
+    {
+     "rule": "notice",
+     "start": null,
+     "end": null,
+     "box": null,
+     "speed": 0,
+     "found": true,
+     "issues": 1
+    },
+    {
+     "rule": "spoken",
+     "start": null,
+     "end": null,
+     "box": null,
+     "speed": 0,
+     "found": true,
+     "issues": 1
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5
+   },
+   "condition": "several at once",
+   "seconds": 78.5,
+   "set_aside": 0,
+   "provider_calls": 4,
+   "certainty": [
+    [
+     "notice",
+     "text_not_found"
+    ],
+    [
+     "spoken",
+     "transcript"
+    ],
+    [
+     "rival",
+     "text_confirmed"
+    ],
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  },
+  "many-scenes": {
+   "events": [
+    {
+     "rule": "rival",
+     "start": 0,
+     "end": 3,
+     "box": [
+      280,
+      620,
+      800,
+      780
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      0.0,
+      3.0
+     ],
+     "time_overlap": 1.0,
+     "region_iou": 0.504,
+     "severity_ok": true
+    },
+    {
+     "rule": "claim",
+     "start": 3,
+     "end": 6,
+     "box": [
+      70,
+      180,
+      160,
+      820
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      3.0,
+      6.0
+     ],
+     "time_overlap": 1.0,
+     "region_iou": 0.639,
+     "severity_ok": true
+    },
+    {
+     "rule": "rival",
+     "start": 4,
+     "end": 6,
+     "box": [
+      200,
+      80,
+      720,
+      240
+     ],
+     "speed": 0,
+     "found": true,
+     "issues": 1,
+     "reported": [
+      4.0,
+      6.0
+     ],
+     "time_overlap": 1.0,
+     "region_iou": 0.606,
+     "severity_ok": true
+    }
+   ],
+   "extra_issues": [],
+   "frames": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4
+   },
+   "condition": "several at once",
+   "seconds": 86.5,
+   "set_aside": 0,
+   "provider_calls": 3,
+   "certainty": [
+    [
+     "rival",
+     "text_confirmed"
+    ],
+    [
+     "rival",
+     "text_confirmed"
+    ],
+    [
+     "claim",
+     "text_confirmed"
+    ]
+   ]
+  }
+ },
+ "corrections": [
+  {
+   "clip": "dark-rival",
+   "rule": "rival",
+   "method": "mask",
+   "window": [
+    0.0,
+    5.0
+   ],
+   "motion": "static",
+   "covers_the_item": true,
+   "state": "verified",
+   "result": "target_resolved",
+   "reason": "The targeted finding (\u201ccompetitor branding\u201d) is no longer detected at its place in the corrected video.",
+   "as_expected": true
+  },
+  {
+   "clip": "moving-slow",
+   "rule": "rival",
+   "method": "mask",
+   "window": [
+    0.0,
+    6.0
+   ],
+   "motion": "tracked",
+   "covers_the_item": true,
+   "state": "verified",
+   "result": "target_resolved",
+   "reason": "The targeted finding (\u201ccompetitor branding\u201d) is no longer detected at its place in the corrected video.",
+   "as_expected": true
+  },
+  {
+   "clip": "many",
+   "rule": "claim",
+   "method": "blur",
+   "window": [
+    1.0,
+    5.0
+   ],
+   "motion": "static",
+   "covers_the_item": true,
+   "state": "verified",
+   "result": "target_resolved_other_findings",
+   "reason": "The targeted finding (\u201cclaims\u201d) is no longer detected at its place in the corrected video.",
+   "as_expected": true
+  },
+  {
+   "clip": "small-rival",
+   "rule": "rival",
+   "method": "mask",
+   "window": [
+    1.0,
+    2.5
+   ],
+   "motion": "static",
+   "covers_the_item": false,
+   "state": "verification_failed",
+   "result": "target_still_present",
+   "reason": "The targeted finding (\u201ccompetitor branding\u201d) is still detected in the corrected video. It is also visible outside the corrected time, at 3.0 s.",
+   "as_expected": true
+  },
+  {
+   "clip": "text-two-lines",
+   "rule": "claim",
+   "method": "mask",
+   "refused": "409: the finding did not meet the configured confidence threshold, so building a correction for it is refused"
+  }
+ ]
+}

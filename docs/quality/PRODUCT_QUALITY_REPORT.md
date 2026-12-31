@@ -3,9 +3,12 @@
 > **Final build (ADR 0033), same day:** section 7 has the repeat runs after
 > the text probe, invitations and operations tools were added. Where it
 > differs from the sections above it, section 7 is current.
+>
+> **v1.1.0 (2026-12-31):** section 9 has a second, harder held-out set and the
+> repeat runs on the released code.
 
 - **Baseline:** `c41229a`. **Decisions:** [ADR 0032](../architecture/decisions/0032-evidence-first-issues-and-exact-corrections.md).
-- **Host:** one laptop (6-core Ryzen 5 5600H, 15 GB RAM, integrated Radeon GPU), `qwen3.5:4b@d8b0f5e9760c`, 38% CPU / 62% GPU.
+- **Host:** one laptop (6-core Ryzen 5 5600H, 15 GB RAM, Radeon RX 5500M 4 GB), `qwen3.5:4b@d8b0f5e9760c`, 38% CPU / 62% GPU.
 - **Spend:** $0. No AWS or Bedrock call.
 - Every AI figure is real local inference. Sets are small: evidence of behaviour, not a guarantee.
 
@@ -278,3 +281,88 @@ less than a second can still be missed. The model does not inspect every frame.
 
 Not checked: screen readers and Windows High Contrast by a person, Amazon Nova,
 any cloud infrastructure, a real tunnel, more than one worker.
+
+## 9. v1.1.0: a harder held-out set, and the older sets again (2026-12-31)
+
+**The new set.** [`advert_evaluation_v2.py`](../../scripts/advert_evaluation_v2.py):
+27 synthetic six-second clips in nine conditions, with new invented brands,
+wording and drawing code. It was committed (`3445dc0`) before any model saw it,
+ran once, and nothing was changed because of it. No model, prompt or matching
+rule changed since v1.0.0, so the older sets are a fair comparison: same host,
+same model file, same scoring code
+([raw](../evaluation/adverts-v2-2026-12-31.json)).
+
+| Policy check | New set, first run | Older set, repeated |
+| :-- | --: | --: |
+| Clips / violations | 27 / 21 | 10 / 12 |
+| Found / missed / false alarms | 20 / 1 / 3 | 12 / 0 / 0 |
+| Precision (95% interval) | **0.87** (0.68-0.95) | 1.00 (0.76-1.00) |
+| Recall (95% interval) | **0.95** (0.77-0.99) | 1.00 (0.76-1.00) |
+| F1 | **0.91** | 1.00 |
+| False alarms per clean rule check | 3 of 88 (3.4%) | 0 of 19 |
+| Mean time overlap / mean region overlap | 0.77 / 0.45 | 0.79 / 0.48 |
+
+The older set was used during development, and one of its clips prompted a fix.
+**The new set is the better estimate**, and it is lower.
+
+| Condition | Clips | Found | False alarms |
+| :-- | --: | --: | --: |
+| No violation | 3 | - | 0 |
+| **Look-alikes:** colour, name, logo, claim | 4 | - | **3** |
+| On screen under one second | 3 | 2 of 3 | 0 |
+| Moving, slow and fast | 3 | 3 of 3 | 0 |
+| Low resolution, 256 x 144 | 3 | 2 of 2 | 0 |
+| Poor light with sensor noise | 3 | 2 of 2 | 0 |
+| Tiny text, text on two lines | 2 | 2 of 2 | 0 |
+| Speech: clear, noisy, clean, near miss | 4 | 2 of 2 | 0 |
+| Several violations at once | 2 | 7 of 7 | 0 |
+
+**The three false alarms are all look-alikes, and that is the main weakness.**
+
+- "VANTAGE" was reported as the rival "VANTIQ". It asked for confirmation.
+- "Removes tough stains" was reported under "Removes every stain". It asked for
+  confirmation.
+- A white star in an orange circle was reported as a white bolt in an orange
+  circle. The second, closer look **agreed**, so the reviewer saw it as
+  confirmed. A close-up by the same model is not independent evidence.
+
+A plain orange bottle without a name was correctly ignored.
+
+**The miss:** a logo without words, shown for half a second between two samples.
+This limit was known and documented.
+
+**Regions of moving items are poor** (overlap 0.09-0.16): the box follows the
+words, or lags behind. Check the preview before approving.
+
+**Corrections.** Four were judged, all correctly: a mask in the dark, a mask that
+follows a moving bottle, a blur with other issues left over, and a mask that was
+deliberately too short, which failed as it should. A fifth was refused by the
+app, because the finding was less certain than its limit for building a
+correction. Three repeated corrections of the older set also got the right
+verdict. In all, **22 of 23 verdicts** so far were right; the wrong one is the
+false failure in section 7.
+
+**Photographs.** The 19 older licensed photographs (real-v1) were analysed again
+([raw](../evaluation/real-v1-2026-12-31.jsonl)). This set was used to write earlier
+prompts, so it only shows drift, not accuracy on new pictures. It scores the model
+**alone**, before the app sets allowed names aside.
+
+| 19 photographs, model alone | 21 December | 31 December |
+| :-- | --: | --: |
+| Found / missed / false alarms | 12 / 1 / 3 | 12 / 1 / 4 |
+| Precision / recall / F1 | 0.80 / 0.92 / 0.86 | 0.75 / 0.92 / 0.83 |
+| Mean region overlap | 0.74 | 0.66 |
+
+It is slightly worse. The prompt was changed on 24 December, before v1.0.0, to
+improve wording checks; this is probably its cost. The extra false alarm is a Pepsi
+can whose name was read; the app sets such findings aside when that name is allowed. The close-up check agreed
+with all 3 false alarms it looked at, the same weakness as with the star logo.
+
+**Not repeated:** the 42 photographs behind "precision 0.86, recall 1.00". They are
+no longer on this computer, and were not downloaded again without the owner's
+approval. That result dates from 24 December. `scripts/fetch_eval_images.py` gets
+them, and nothing in the prompt or matching has changed since.
+
+**Not covered:** real advert footage (none with a suitable licence was found),
+fast cuts, other languages, several rivals at once, and natural noise in real low
+light. Drawn clips are easier than real footage in most of these ways.

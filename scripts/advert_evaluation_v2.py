@@ -214,7 +214,12 @@ def corrections(client, vids: dict) -> list[dict]:
             "revision": rem["edit_revision"], "method": method, "bounding_box": want["bounding_box"],
             "start_seconds": start, "end_seconds": end, "motion": want["motion"]})
         client.call("POST", f"/remediations/{rid}/approve", json={"edit_revision": rem["edit_revision"]})
-        client.call("POST", f"/remediations/{rid}/execute")
+        try:
+            client.call("POST", f"/remediations/{rid}/execute")
+        except RuntimeError as exc:                   # the app declines an uncertain finding
+            rows.append({"clip": clip, "rule": rule, "method": method, "refused": str(exc)[-160:]})
+            print("correction", json.dumps(rows[-1]), flush=True)
+            continue
         while True:
             now = client.call("GET", f"/remediations/{rid}/status")
             verdict = now.get("verification") or {}
