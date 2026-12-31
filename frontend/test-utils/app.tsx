@@ -53,6 +53,7 @@ export const ACCOUNT = {
   display_name: "Ada",
   role: "client",
   created_at: "2026-12-14T09:00:00Z",
+  guest: false,
 };
 
 export const SESSION = {

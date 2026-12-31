@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import { FileVideo, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/states";
 import { ApiError, describeError } from "@/lib/api/client";
+import { getGuestOffer } from "@/lib/api/guest";
+import { useAccount } from "@/features/session/session";
 import { uploadOrigin } from "@/lib/config/env";
 import {
   VIDEO_LIMITS,
@@ -53,6 +56,12 @@ function messageFor(error: unknown): string {
 }
 
 export function UploadPanel({ projectId, onClose }: { projectId: string; onClose: () => void }) {
+  const { guest } = useAccount();
+  const offer = useQuery({
+    queryKey: ["guest-offer"],
+    queryFn: ({ signal }) => getGuestOffer(signal),
+    enabled: guest,
+  });
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [dragging, setDragging] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -143,9 +152,12 @@ export function UploadPanel({ projectId, onClose }: { projectId: string; onClose
             Upload a video
           </h3>
           <p className="type-small text-ink-2">
-            {VIDEO_LIMITS.extensions.join(", ").toUpperCase()}. The server’s limits apply (by
-            default 60 seconds and 100 MB). The file goes straight to private storage, and NovaFlow
-            checks it before anything is analysed.
+            {VIDEO_LIMITS.extensions.join(", ").toUpperCase()}.{" "}
+            {offer.data
+              ? `Up to ${offer.data.max_video_seconds} seconds and ${Math.floor(offer.data.max_upload_bytes / 1024 ** 2)} MB in the live demo.`
+              : "The server’s limits apply (by default 60 seconds and 100 MB)."}{" "}
+            The file goes straight to private storage, and NovaFlow checks it before anything is
+            analysed.
           </p>
         </div>
         <Button

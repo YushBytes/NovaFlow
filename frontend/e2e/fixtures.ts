@@ -57,7 +57,7 @@ export async function mockBackend(page: Page, scenario: Scenario) {
       // As the real backend answers this origin (CORS_ALLOWED_ORIGINS):
       // requests carry the session cookie, so credentials must be allowed.
       headers: {
-        "Access-Control-Allow-Origin": "http://localhost:3000",
+        "Access-Control-Allow-Origin": route.request().headers().origin ?? "",
         "Access-Control-Allow-Credentials": "true",
       },
       body: JSON.stringify(answer.body),

@@ -12,6 +12,8 @@ export const accountSchema = z.object({
   display_name: z.string(),
   role: z.string(),
   created_at: z.nullable(z.string()),
+  // A limited, self-deleting live-demo account.
+  guest: z.boolean(),
 });
 
 export const accountDetailSchema = z.object({

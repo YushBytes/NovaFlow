@@ -47,9 +47,11 @@ export function AccountMenu() {
           <p className="type-label truncate">{user.display_name}</p>
           {user.email ? <p className="type-small text-muted truncate">{user.email}</p> : null}
         </div>
-        <DropdownMenuItem onSelect={() => router.push("/account")}>
-          Account settings
-        </DropdownMenuItem>
+        {user.guest ? null : (
+          <DropdownMenuItem onSelect={() => router.push("/account")}>
+            Account settings
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem
           disabled={signOut.isPending}
           onSelect={() =>

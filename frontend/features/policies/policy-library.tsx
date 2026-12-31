@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/toast";
 import { WorkspaceHeader } from "@/components/layout/workspace-header";
+import { useAccount } from "@/features/session/session";
 import { describeError } from "@/lib/api/client";
 import { POLICY_LIMITS } from "@/lib/api/policies";
 import { formatDateTime } from "@/features/projects/format";
@@ -173,6 +174,7 @@ function PolicyRows({ lifecycle }: { lifecycle: "active" | "archived" }) {
 }
 
 export function PolicyLibrary() {
+  const { guest } = useAccount();
   const [creating, setCreating] = useState(false);
   const createButton = useRef<HTMLButtonElement>(null);
   return (
@@ -182,10 +184,12 @@ export function PolicyLibrary() {
         title="Brand policies"
         description="Rules your videos are checked against. Each published version is fixed: a result always names the exact version it was checked against."
         actions={
-          <Button ref={createButton} onClick={() => setCreating(true)}>
-            <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
-            New policy
-          </Button>
+          guest ? null : (
+            <Button ref={createButton} onClick={() => setCreating(true)}>
+              <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
+              New policy
+            </Button>
+          )
         }
       />
       <Tabs defaultValue="active">

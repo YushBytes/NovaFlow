@@ -17,6 +17,7 @@ import { ReviewWorkflow } from "@/features/workflows/review-workflow";
 import { EvidenceTimeline, coverageSummary } from "./timeline";
 import { SpokenAndOnScreenText } from "./spoken-text";
 import { CorrectionPanel } from "@/features/remediation/correction-panel";
+import { useAccount } from "@/features/session/session";
 import { cn } from "@/lib/utils/cn";
 import { formatDateTime } from "@/features/projects/format";
 import { useProject } from "@/features/projects/queries";
@@ -797,6 +798,7 @@ function Metadata({ video }: { video: Video }) {
 // ---------------------------------------------------------------------------
 
 export function VideoWorkspace({ projectId, videoId }: { projectId: string; videoId: string }) {
+  const { guest } = useAccount();
   const query = useVideo(videoId);
   const project = useProject(projectId);
   const player = useRef<HTMLVideoElement>(null);
@@ -1009,7 +1011,7 @@ export function VideoWorkspace({ projectId, videoId }: { projectId: string; vide
               </p>
             </section>
           )}
-          {video.upload.state === "complete" ? (
+          {video.upload.state === "complete" && !guest ? (
             <ReviewWorkflow videoId={video.video_id} canAct={!readOnly} />
           ) : null}
         </div>

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils/cn";
 import { formatDateTime } from "./format";
 import { VideoLibrary } from "@/features/videos/video-library";
 import { ProjectPolicySettings, ProjectPolicySummary } from "@/features/policies/project-policy";
+import { useAccount } from "@/features/session/session";
 import { ArchiveDialog, EditProjectForm, LifecycleIndicator, useRestore } from "./project-dialogs";
 import { useProject } from "./queries";
 
@@ -76,13 +77,15 @@ export function ProjectNav({
   project: Project;
   current: "overview" | "knowledge" | "reports" | "settings";
 }) {
+  const { guest } = useAccount();
   const base = `/projects/${project.project_id}`;
   const tabs = [
     { key: "overview", label: "Overview", href: base },
-    { key: "knowledge", label: "Knowledge", href: `${base}/knowledge` },
+    // Guideline documents and settings are not part of the live demo.
+    ...(guest ? [] : [{ key: "knowledge", label: "Knowledge", href: `${base}/knowledge` }]),
     { key: "reports", label: "Reports", href: `${base}/reports` },
-    { key: "settings", label: "Settings", href: `${base}/settings` },
-  ] as const;
+    ...(guest ? [] : [{ key: "settings", label: "Settings", href: `${base}/settings` }]),
+  ];
   return (
     // Wraps rather than scrolling the page at 320 px / 400% zoom (four tabs since Phase 10).
     <nav
@@ -194,6 +197,7 @@ function SetupSteps({ project }: { project: Project }) {
 }
 
 export function ProjectOverview({ projectId }: { projectId: string }) {
+  const { guest } = useAccount();
   return (
     <WithProject projectId={projectId}>
       {(project) => (
@@ -203,17 +207,19 @@ export function ProjectOverview({ projectId }: { projectId: string }) {
             crumbs={[{ label: "Projects", href: "/projects" }, { label: project.name }]}
             title={project.name}
             actions={
-              <div className="flex flex-wrap gap-3">
-                {project.access === "owner" && project.lifecycle === "active" ? (
-                  <Button asChild variant="secondary">
-                    <Link href={`/projects/${project.project_id}/settings`}>
-                      <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} />
-                      Edit
-                    </Link>
-                  </Button>
-                ) : null}
-                <LifecycleActions project={project} />
-              </div>
+              guest ? null : (
+                <div className="flex flex-wrap gap-3">
+                  {project.access === "owner" && project.lifecycle === "active" ? (
+                    <Button asChild variant="secondary">
+                      <Link href={`/projects/${project.project_id}/settings`}>
+                        <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                        Edit
+                      </Link>
+                    </Button>
+                  ) : null}
+                  <LifecycleActions project={project} />
+                </div>
+              )
             }
           />
           <ProjectNav project={project} current="overview" />

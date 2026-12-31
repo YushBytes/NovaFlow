@@ -38,7 +38,7 @@ export function Hero() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="secondary">
-            <Link href="/sign-up">Get started</Link>
+            <Link href="/demo">Use your own clip</Link>
           </Button>
           <Button asChild size="lg" variant="secondary">
             <Link href="#method">See how it works</Link>
@@ -47,7 +47,7 @@ export function Hero() {
         <p className="type-small text-ink-2 border-warning max-w-prose border-l-2 pl-3">
           NovaFlow finds potential issues in sampled frames; it does not certify a video. A person
           makes every decision. The review panel on this page is an illustration; “Try me” shows
-          real saved results.
+          real saved results; “Use your own clip” runs the model live, where it is available.
         </p>
       </div>
 

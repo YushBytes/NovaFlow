@@ -17,6 +17,7 @@ import { LoadingRegion, Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { WorkspaceHeader } from "@/components/layout/workspace-header";
+import { useAccount } from "@/features/session/session";
 import { describeError } from "@/lib/api/client";
 import {
   PROJECT_LIMITS,
@@ -65,6 +66,7 @@ function useDebounced(value: string, ms: number) {
 }
 
 export function ProjectList() {
+  const { guest } = useAccount();
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams();
@@ -113,10 +115,12 @@ export function ProjectList() {
         title="Projects"
         description="Each project is a private workspace for one brand or campaign: its videos, brand policy, guideline documents and reports."
         actions={
-          <Button onClick={openCreate}>
-            <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
-            New project
-          </Button>
+          guest ? null : (
+            <Button onClick={openCreate}>
+              <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
+              New project
+            </Button>
+          )
         }
       />
       <CreateProjectDialog open={creating} onOpenChange={setCreating} returnFocus={opener} />

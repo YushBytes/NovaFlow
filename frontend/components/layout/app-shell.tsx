@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Wordmark } from "@/components/shared/wordmark";
 import { AccountMenu } from "@/features/session/account-menu";
+import { GuestBanner } from "@/features/guest/guest-banner";
 import { AppNav } from "./app-nav";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -31,6 +32,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <AccountMenu />
         </div>
       </header>
+      <GuestBanner />
       <div className="flex flex-1">
         <aside className="border-rule bg-canvas hidden w-60 shrink-0 border-r px-2 py-6 lg:block">
           <AppNav />

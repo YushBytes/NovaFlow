@@ -43,10 +43,12 @@ export function Dashboard() {
             {greeting(new Date().getHours())}, {account.display_name}.
           </h1>
         </div>
-        <Button onClick={openCreate}>
-          <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
-          New project
-        </Button>
+        {account.guest ? null : (
+          <Button onClick={openCreate}>
+            <Plus aria-hidden="true" className="size-4" strokeWidth={1.5} />
+            New project
+          </Button>
+        )}
       </header>
       <CreateProjectDialog open={creating} onOpenChange={setCreating} returnFocus={opener} />
 
