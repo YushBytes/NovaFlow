@@ -28,11 +28,15 @@ x-demo-env: &demo-env
   FRAME_STORE_CUTOVER: none
   # Bounded work for a shared demo machine.
   MAX_ACTIVE_JOBS_PER_ACCOUNT: "1"
-  MAX_QUEUED_JOBS: "3"
+  # One more than one visitor's daily sessions, so nobody can fill the queue alone.
+  MAX_QUEUED_JOBS: "4"
+  MAX_JOB_SECONDS: "900"
+  LOCAL_MODEL_TIMEOUT_SECONDS: "180"
   MAX_VIDEO_DURATION_SECONDS: ${DEMO_MAX_VIDEO_SECONDS:-30}
   # Live demo without an account (ADR 0034). Only `demo_session.py --guest`
   # turns it on, together with the smaller limits above.
   GUEST_ACCESS: ${DEMO_GUEST:-false}
+  GUEST_SESSIONS_PER_CLIENT: ${DEMO_GUEST_PER_CLIENT:-3}
   EXPOSE_API_DOCS: "false"
   # Accounts only for people the owner invites (ADR 0033), and shorter
   # sessions than the local default: a demo ends the same day.

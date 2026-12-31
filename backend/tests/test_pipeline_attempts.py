@@ -694,3 +694,15 @@ def test_a_full_global_queue_refuses_new_work_with_a_retry_hint(fake_db, fake_s3
     assert r.headers["Retry-After"] == "60"
     assert _record(vids[2])["status"] == "uploaded"
     assert {s["video_id"] for s in fake_db["job_slots"].docs} == set(vids[:2])
+
+
+def test_an_analysis_past_its_time_limit_stops_and_frees_its_slot(clip, fake_db, fake_s3, monkeypatch):
+    import time
+
+    vid = _queued(clip)
+    monkeypatch.setattr(config, "load_max_job_seconds", lambda: 0)
+    provider = Counting(on_call=lambda *_: time.sleep(0.1))
+    result, record = _run(vid, provider), _record(vid)
+    assert result["state"] == record["status"] == "failed"
+    assert "longer than allowed" in record["error_summary"]
+    assert record.get("published_attempt") is None and _retire_slots(fake_db) == []

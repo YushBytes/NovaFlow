@@ -354,8 +354,12 @@ class _Monitor:
         renew_every = max(1.0, video_repo.lease_seconds() / 3)
         loop = asyncio.get_running_loop()
         last_renewal = loop.time()
+        deadline = last_renewal + config_module().load_max_job_seconds()
         while not self.stop.is_set():
             await asyncio.sleep(MONITOR_INTERVAL_SECONDS)
+            if loop.time() >= deadline:
+                self._set("timeout")
+                return
             try:
                 if loop.time() - last_renewal >= renew_every:
                     await video_repo.heartbeat(self.video_id, self.claim_id)
@@ -440,6 +444,11 @@ async def _stopped(record, claim_id, monitor) -> dict | None:
     if monitor.reason == "lost":
         logger.warning("Abandoning %s: the lease was taken over", video_id)
         return {"video_id": video_id, "skipped": True, "reason": "claim_lost"}
+    if monitor.reason == "timeout":
+        await _terminal(record, claim_id, JobState.FAILED,
+                        "The analysis took longer than allowed and was stopped. Try a shorter video.",
+                        stage="timeout")
+        return {"video_id": video_id, "state": JobState.FAILED.value}
     summary = (
         "The project was archived, so analysis stopped."
         if monitor.reason == "archived"

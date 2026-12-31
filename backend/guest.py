@@ -327,11 +327,14 @@ async def purge(owner: str) -> bool:
 
 
 async def sweep(limit: int = 50) -> int:
-    """Erase expired guests. Runs in every worker; safe to run twice at once."""
+    """Erase expired guests, or every guest once access is switched off, which
+    also stops their running jobs. Runs in every worker; safe to run twice."""
     database = await get_database()
+    due = {"guest": True}
+    if config.get_settings().guest_access:
+        due["guest_expires_at"] = {"$lte": _now()}
     erased = 0
-    async for account in database["users"].find(
-            {"guest": True, "guest_expires_at": {"$lte": _now()}}).limit(limit):
+    async for account in database["users"].find(due).limit(limit):
         try:
             erased += await purge(account["username"])
         except Exception:

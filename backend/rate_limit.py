@@ -37,6 +37,7 @@ deliberately not enabled here because no such store is provisioned. See
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import time
 from typing import Iterable
@@ -64,6 +65,17 @@ def parse_limits(spec: str) -> list[RateLimitItem]:
     return [parse(part.strip()) for part in spec.split(";") if part.strip()]
 
 
+def _bucket(address: str) -> str:
+    """One IPv6 customer holds a whole /64 of addresses: count them as one."""
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if ip.version == 4:
+        return address
+    return str(ip.ipv4_mapped or ipaddress.ip_network((int(ip), 64), strict=False))
+
+
 def client_identifier(request_scope: Scope, trusted_proxy_count: int) -> str:
     """Derive the rate-limit bucket key for a request.
 
@@ -78,6 +90,7 @@ def client_identifier(request_scope: Scope, trusted_proxy_count: int) -> str:
     client = request_scope.get("client")
     peer = client[0] if client else "unknown"
 
+    peer = _bucket(peer)
     if trusted_proxy_count <= 0:
         return peer
 
@@ -98,7 +111,7 @@ def client_identifier(request_scope: Scope, trusted_proxy_count: int) -> str:
         # expected, so fall back to the peer rather than trusting a client
         # value.
         return peer
-    return chain[index] if index < len(chain) else peer
+    return _bucket(chain[index]) if index < len(chain) else peer
 
 
 class RateLimitMiddleware:
@@ -233,7 +246,8 @@ def build_credential_rules(settings) -> dict[tuple[str, str], str]:
         ("POST", SIGNUP_PATH): settings.rate_limit_signup,
         ("POST", PASSWORD_PATH): settings.rate_limit_password,
         ("POST", RECOVER_PATH): settings.rate_limit_password,
-        ("POST", GUEST_PATH): settings.rate_limit_signup,
+        # Also a day's share per address, so one visitor cannot take every place.
+        ("POST", GUEST_PATH): f"{settings.rate_limit_signup};{settings.guest_sessions_per_client}/day",
     }
 
 

@@ -146,6 +146,22 @@ def test_starting_is_rate_limited_per_address():
     assert ("POST", "/auth/guest") in build_credential_rules(config.get_settings())
 
 
+def test_one_client_cannot_take_every_place(monkeypatch):
+    from starlette.responses import Response
+
+    from rate_limit import RateLimitMiddleware, build_credential_rules
+
+    monkeypatch.setenv("RATE_LIMIT_SIGNUP", "100/minute")
+    config.reset_settings_cache()
+    limited = RateLimitMiddleware(Response(status_code=201), rules=build_credential_rules(config.get_settings()),
+                                  trusted_proxy_count=1)
+    visit = lambda address: TestClient(limited).post(  # noqa: E731
+        "/auth/guest", headers={"X-Forwarded-For": address}).status_code
+    assert [visit("203.0.113.7") for _ in range(4)] == [201, 201, 201, 429]
+    assert visit("203.0.113.8") == 201
+    config.reset_settings_cache()
+
+
 def test_guests_cannot_see_each_other(api):
     owner, project_id = start(api)
     video = seed_finalized_video(owner, project_id=project_id)["video_id"]
@@ -212,6 +228,13 @@ def test_the_sweep_erases_only_expired_guests(api, fake_db, fake_s3):
     owner, _ = _fill(api, fake_db, fake_s3)
     assert anyio.run(guest.sweep) == 0 and _left(fake_db, owner)
     expire(fake_db, owner)
+    assert anyio.run(guest.sweep) == 1 and _left(fake_db, owner) == []
+
+
+def test_switching_guests_off_erases_them_without_waiting_for_expiry(api, fake_db, fake_s3, monkeypatch):
+    owner, _ = _fill(api, fake_db, fake_s3)
+    monkeypatch.setenv("GUEST_ACCESS", "false")
+    config.reset_settings_cache()
     assert anyio.run(guest.sweep) == 1 and _left(fake_db, owner) == []
 
 

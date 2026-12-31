@@ -53,10 +53,11 @@ Off unless `GUEST_ACCESS=true`. The attacker is an anonymous visitor.
 
 | Threat | Control | Test | Residual |
 | :-- | :-- | :-- | :-- |
-| Free computing: many guests, many jobs | Daily cap for the whole deployment, per-address limit, 3 analyses a guest, one job at a time, 3 queued, 15 s clips | `test_guest.py`: daily cap, cap fails closed, parallel spending | One visitor can use up the day's places |
+| Free computing: many guests, many jobs | Daily cap for the whole deployment, 3 guests a day per client (IPv6 by /64), 3 analyses a guest, one job at a time, 4 in total, 15 minutes a job, 15 s clips | `test_guest.py`: daily cap, one client, cap fails closed, parallel spending; `test_pipeline_attempts.py`: time limit | Someone with several networks or a VPN can still use up the day's places |
 | A guest reaches a feature nobody considered | Writes are refused unless listed | `test_guest.py`: every unlisted write is refused | Reads follow the normal ownership rules |
 | Reading another visitor's video | The one ownership check; 404 for others | `guest_demo_check.py`, two guests | - |
 | Hostile file | Container allowlist (D-018), size signed into the upload form, duration, dimension and time limits | `guest_demo_check.py`: script renamed `.mp4`, over-long, over-sized | No content scanning: a guest can upload offensive footage, which only that guest can see |
 | Personal data kept too long | Session, media links and account share one expiry; files erased with every version | `test_guest.py`; `guest_demo_check.py` checks the database and the store | Backups taken meanwhile keep a copy; do not back up the demo stack |
-| Demo must stop now | `GUEST_ACCESS=false` ends running guests; `demo_session.py stop` | `test_guest.py`: kill switch | - |
+| Demo must stop now | `GUEST_ACCESS=false` ends running guests and erases them at the next sweep; `demo_session.py stop` | `test_guest.py`: kill switch | - |
+| Visitor addresses stored | Limiter keys are HMACs under the server secret; no address is kept | `test_security_rate_limit.py` | The web server in front may log addresses |
 | Unexpected bill | Local models only; paid providers are off | preflight, `compose.demo.yaml` | A rented host bills for its own time |

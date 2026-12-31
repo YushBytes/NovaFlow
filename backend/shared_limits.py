@@ -6,7 +6,9 @@ of API processes. This keeps the counters in MongoDB instead:
 * FIXED windows of the limit's length. One document per (bucket, window),
   incremented atomically with `$inc` and upsert, so concurrent requests on
   any process count exactly once each (tested on real MongoDB).
-* Keys are SHA-256 hashes: no IP address or login identifier is stored.
+* Keys are HMACs under the signing key: no IP address or login identifier is
+  stored, and nobody with only the database can guess one back (every IPv4
+  address can be hashed in seconds, so a plain hash would not hide it).
 * A TTL index removes a window's document after it ends.
 
 Trade-off, stated: a fixed window allows up to 2x the limit across a window
@@ -20,6 +22,7 @@ for that request (logged): degraded, never unlimited.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import logging
 import time
 from datetime import datetime, timedelta, timezone
@@ -27,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from limits import RateLimitItem
 from pymongo import ReturnDocument
 
+import config
 from db import get_database
 
 logger = logging.getLogger(__name__)
@@ -42,7 +46,8 @@ async def ensure_indexes(database=None) -> None:
 
 def _key(item: RateLimitItem, parts: tuple[str, ...], window_start: int) -> str:
     raw = "|".join((*parts, str(item), str(window_start)))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    return hmac.new(config.get_settings().jwt_secret.encode("utf-8"), raw.encode("utf-8"),
+                    hashlib.sha256).hexdigest()
 
 
 def _window(item: RateLimitItem, now: float) -> tuple[int, int]:

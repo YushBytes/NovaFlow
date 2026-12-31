@@ -679,6 +679,12 @@ INLINE_MODE = "inline"
 JOB_EXECUTION_MODES = frozenset({WORKER_MODE, INLINE_MODE})
 
 
+def load_max_job_seconds() -> int:
+    """One analysis attempt is stopped after this long, whatever it is doing.
+    An in-flight model request finishes first, so its own timeout adds to it."""
+    return _int_env("MAX_JOB_SECONDS", 7200, minimum=60)
+
+
 def load_max_queued_jobs() -> int:
     """Backpressure (upgrade Phase 11): new analyses are refused with 503 while
     this many jobs are already queued across all accounts."""
@@ -1004,6 +1010,12 @@ def load_guest_ttl_minutes() -> int:
 def load_guest_sessions_per_day() -> int:
     """New guests per UTC day across the whole deployment: the cost ceiling."""
     return _int_env("GUEST_SESSIONS_PER_DAY", 20, minimum=1)
+
+
+def load_guest_sessions_per_client() -> int:
+    """New guests per client address per UTC day, so one visitor cannot take
+    every place (ADR 0035). People behind one router share it."""
+    return _int_env("GUEST_SESSIONS_PER_CLIENT", 3, minimum=1)
 
 
 def load_rate_limit_password() -> str:
@@ -1487,6 +1499,7 @@ class Settings:
         self.guest_access = load_guest_access()
         self.guest_ttl_minutes = load_guest_ttl_minutes()
         self.guest_sessions_per_day = load_guest_sessions_per_day()
+        self.guest_sessions_per_client = load_guest_sessions_per_client()
         self.rate_limit_password = load_rate_limit_password()
         self.login_failures_per_account = load_login_failures_per_account()
         self.trusted_proxy_count = load_trusted_proxy_count()

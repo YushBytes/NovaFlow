@@ -532,3 +532,12 @@ def test_password_change_is_rate_limited_per_address(client, fake_db):
     assert 429 in statuses, statuses
     first = statuses.index(429)
     assert set(statuses[:first]) <= {400}
+
+
+def test_one_ipv6_customer_is_one_client():
+    """A /64 is one household: its 2^64 addresses must not be 2^64 visitors."""
+    of = lambda address: client_identifier(_scope(address, None), trusted_proxy_count=0)  # noqa: E731
+    assert of("2001:db8:1:2::1") == of("2001:db8:1:2:ffff::9") != of("2001:db8:1:3::1")
+    assert of("::ffff:10.0.0.1") == of("10.0.0.1") == "10.0.0.1"
+    forwarded = client_identifier(_scope("10.0.0.1", "2001:db8:1:2::7"), trusted_proxy_count=1)
+    assert forwarded == of("2001:db8:1:2::1")

@@ -36,16 +36,16 @@ and one analysis occupies the whole machine for minutes.
 | :-- | :-- | :-- |
 | Upload / clip length | 30 MiB / 15 s | `scripts/demo_session.py` `GUEST_LIMITS` |
 | Per guest | 3 uploads, 3 analyses, 3 corrections, 2 hours | `guest.BUDGETS`, `GUEST_TTL_MINUTES` |
-| New guests | 20 a day, all visitors together; rate-limited per address | `GUEST_SESSIONS_PER_DAY`, `RATE_LIMIT_SIGNUP` |
-| Work at once | 1 per guest, 3 queued in total | `compose.demo.yaml` |
+| New guests | 20 a day, all visitors together; 3 a day per client (ADR 0035) | `GUEST_SESSIONS_PER_DAY`, `GUEST_SESSIONS_PER_CLIENT` |
+| Work at once | 1 per guest, 4 in total, 15 minutes each | `compose.demo.yaml` |
 | Money | none: only local models | `ANALYSIS_PROVIDER=ollama` |
 
 ## Consequences
 
-- A stranger can still use up the day's places. The cap limits the damage to a
-  known amount of work; it does not make the demo fair.
+- Someone with several networks can still use up the day's places. The cap limits
+  the damage to a known amount of work.
 - `demo_session.py start --guest` keeps the email gate. An address open to
   anyone needs a host, a budget and the owner's approval:
-  [hosting comparison](../../operations/ZERO_COST_DEPLOYMENT_FEASIBILITY.md).
+  [hosting comparison](../../operations/HOSTING_COMPARISON.md).
 
 Check: `backend/tests/test_guest.py` and `python scripts/guest_demo_check.py`.
