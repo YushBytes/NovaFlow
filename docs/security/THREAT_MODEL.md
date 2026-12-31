@@ -46,3 +46,17 @@ in Phase 2. Upgrade Phase 3 rows are at the end. Out of scope: AWS deployment (1
 | Unsafe logs | No presigned URL, policy, token or analysis text logged; Bedrock error bodies not logged | `test_no_presigned_url_or_key_is_logged`, `test_error_bodies_are_not_logged` | - |
 | Cross-account frontend cache leakage | Every video query key starts with the account id; cleared on sign-out | `queries.ts` keys; Phase 2 cache tests | - |
 | Fake results presented as real | Fixture provider refused in production; labelled in API and UI | `test_the_fixture_provider_is_refused_in_production`, browser journey | - |
+
+## Live demo without an account (ADR 0034)
+
+Off unless `GUEST_ACCESS=true`. The attacker is an anonymous visitor.
+
+| Threat | Control | Test | Residual |
+| :-- | :-- | :-- | :-- |
+| Free computing: many guests, many jobs | Daily cap for the whole deployment, per-address limit, 3 analyses a guest, one job at a time, 3 queued, 15 s clips | `test_guest.py`: daily cap, cap fails closed, parallel spending | One visitor can use up the day's places |
+| A guest reaches a feature nobody considered | Writes are refused unless listed | `test_guest.py`: every unlisted write is refused | Reads follow the normal ownership rules |
+| Reading another visitor's video | The one ownership check; 404 for others | `guest_demo_check.py`, two guests | - |
+| Hostile file | Container allowlist (D-018), size signed into the upload form, duration, dimension and time limits | `guest_demo_check.py`: script renamed `.mp4`, over-long, over-sized | No content scanning: a guest can upload offensive footage, which only that guest can see |
+| Personal data kept too long | Session, media links and account share one expiry; files erased with every version | `test_guest.py`; `guest_demo_check.py` checks the database and the store | Backups taken meanwhile keep a copy; do not back up the demo stack |
+| Demo must stop now | `GUEST_ACCESS=false` ends running guests; `demo_session.py stop` | `test_guest.py`: kill switch | - |
+| Unexpected bill | Local models only; paid providers are off | preflight, `compose.demo.yaml` | A rented host bills for its own time |

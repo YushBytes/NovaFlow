@@ -1,8 +1,9 @@
 """NovaFlow demo sessions: the isolated, production-mode demo stack (ADR 0029).
 
-    python scripts/demo_session.py local [--minutes N] [--fresh]
+    python scripts/demo_session.py local [--guest] [--minutes N] [--fresh]
         Start the demo stack behind its proxy on http://localhost:8080 only.
         Nothing leaves this machine. For review and verification.
+        --guest also opens the limited live demo at /demo (ADR 0034).
 
     python scripts/demo_session.py start --allow-email you@example.com \
         [--allow-email other@example.com ...] [--hours 2] [--fresh] --confirm-public
@@ -55,6 +56,12 @@ LOCAL_ORIGIN = f"http://localhost:{PORT}"
 MIN_CLOUDFLARED = (2026, 9, 2)
 MAX_HOURS = 8
 PATH_KEYS = ("NOVAFLOW_MODELS_DIR", "NOVAFLOW_HF_SEED")  # paths, not secrets
+
+# The live demo without accounts (ADR 0034): off unless --guest is given, and
+# always with smaller uploads and clips than an invited account gets.
+GUEST_LIMITS = {"DEMO_GUEST": "true", "DEMO_MAX_UPLOAD_BYTES": str(30 * 1024 * 1024),
+                "DEMO_MAX_VIDEO_SECONDS": "15"}
+GUEST = False
 
 assert PROJECT != "novaflow", "the demo must never use the main stack's project"
 
@@ -123,6 +130,8 @@ def _paths_from_main_env() -> dict:
 
 def _env(origin: str) -> dict:
     env = {**os.environ, **_paths_from_main_env(), "DEMO_ORIGIN": origin, "DEMO_PORT": str(PORT)}
+    if GUEST:
+        env.update(GUEST_LIMITS)
     return env
 
 
@@ -386,6 +395,9 @@ def main(argv: list[str] | None = None) -> int:
     start.add_argument("--fresh", action="store_true")
     start.add_argument("--wipe-on-exit", action="store_true")
     start.add_argument("--confirm-public", action="store_true")
+    for command in (local, start):
+        command.add_argument("--guest", action="store_true",
+                             help="offer the limited live demo at /demo, without an account")
     for name in ("invite", "recover"):
         account = sub.add_parser(name)
         account.add_argument("email")
@@ -394,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     stop = sub.add_parser("stop")
     stop.add_argument("--wipe", action="store_true")
     args = parser.parse_args(argv)
+    global GUEST
+    GUEST = getattr(args, "guest", False)
     os.chdir(ROOT)
     try:
         return {"local": cmd_local, "start": cmd_start, "invite": cmd_account,

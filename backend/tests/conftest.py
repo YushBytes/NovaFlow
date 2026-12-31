@@ -215,6 +215,8 @@ class FakeS3:
     def delete_object(self, Bucket, Key, **kwargs):
         self._maybe_fail(self.fail_delete, "DeleteObject")
         self.deletes.append({"Bucket": Bucket, "Key": Key})
+        if kwargs.get("VersionId") is not None:
+            getattr(self, "_history", {}).pop((Bucket, Key, kwargs["VersionId"]), None)
         self.objects.pop((Bucket, Key), None)
         return {}
 
@@ -276,6 +278,18 @@ class FakeS3:
         self.copies = getattr(self, "copies", []) + [{"from": source, "to": (Bucket, Key)}]
         return {"CopyObjectResult": {"ETag": self.etag(Bucket, Key)},
                 "VersionId": self._versions[(Bucket, Key)]}
+
+    def get_paginator(self, operation):
+        """`list_object_versions` only: every version still stored under a prefix."""
+        assert operation == "list_object_versions"
+        history = getattr(self, "_history", {})
+
+        class Paginator:
+            def paginate(self, Bucket, Prefix):
+                yield {"Versions": [{"Key": k, "VersionId": v} for b, k, v in list(history)
+                                    if b == Bucket and k.startswith(Prefix)]}
+
+        return Paginator()
 
     def generate_presigned_post(self, Bucket, Key, Fields=None, Conditions=None, ExpiresIn=3600):
         self.presigned = getattr(self, "presigned", []) + [
@@ -809,7 +823,7 @@ def fake_db(monkeypatch):
     # connection timeout rather than an assertion.
     for module_name in ("auth", "video_repo", "db_init", "remediation_repo",
                         "sessions", "account_tokens", "project_repo", "frame_store", "job_slots",
-                        "policy_repo", "document_repo", "agent", "evaluation", "reports", "shared_limits"):
+                        "policy_repo", "document_repo", "agent", "evaluation", "reports", "shared_limits", "guest"):
         if module_name in sys.modules:
             monkeypatch.setattr(
                 sys.modules[module_name], "get_database", _get_database, raising=False

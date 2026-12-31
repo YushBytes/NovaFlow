@@ -47,6 +47,7 @@ from auth import (
     get_current_user,
     router as auth_router,
 )
+from guest import router as guest_router
 from config import ALLOWED_UPLOAD_CONTENT_TYPES, ALLOWED_UPLOAD_CONTENT_TYPE_PREFIXES
 from config import get_settings
 from logging_setup import install_log_redaction
@@ -263,6 +264,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 # app's CORS policy and appear in one OpenAPI schema, without exposing a
 # second /auth/docs surface. External paths are unchanged.
 app.include_router(auth_router)
+app.include_router(guest_router)
 app.include_router(projects_router)
 # Phase 8. Proposal and review only: it calls no provider and modifies no
 # video. Included (not mounted) like the others so it shares this app's CORS

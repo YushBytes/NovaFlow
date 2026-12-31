@@ -60,6 +60,12 @@ None of them says anything about S3, DynamoDB or Bedrock.
 | PATCH | `/auth/me` | session (CSRF) | `{display_name}` → `AccountResponse` | Integration-tested |
 | POST | `/auth/password` | session (CSRF), rate-limited | `{current_password, new_password}` → new `SessionResponse`; 400 / 409 | Integration-tested |
 | POST | `/auth/sessions/revoke-others` | session (CSRF) | new `SessionResponse` | Integration-tested |
+| GET | `/auth/guest` | none | What the live demo offers: `{enabled, minutes, max_upload_bytes, max_video_seconds, analyses, corrections, policies}` (ADR 0034) | Integration-tested |
+| POST | `/auth/guest` | none, rate-limited | `{policy}` → **201** `{session, project_id}` + cookie; 404 `guest_disabled`; 422 `unknown_policy`; 429 `guest_full`; 503 when the daily count cannot be kept | Integration-tested |
+| DELETE | `/auth/guest` | guest session (CSRF) | 204; the session ends and erasing starts | Integration-tested |
+
+A guest's other writes answer 403 `guest_not_allowed` unless listed in
+`guest.BUDGETS`, and 429 `guest_limit` when that budget is spent.
 
 Unauthenticated: 401 `not_authenticated`. Store down: 503 `auth_unavailable`.
 Unknown request fields (e.g. `role`) are refused with 422.

@@ -10,6 +10,7 @@ export interface AccountDetailResponse {
   display_name: string;
   role: string;
   created_at: string | null;
+  guest: boolean;
   active_sessions: number;
 }
 
@@ -19,6 +20,7 @@ export interface AccountResponse {
   display_name: string;
   role: string;
   created_at: string | null;
+  guest: boolean;
 }
 
 export interface AnalyticsUsage {
@@ -248,6 +250,32 @@ export interface FindingView {
 
 export interface GenerateRequest {
   instruction: string;
+}
+
+export interface GuestOffer {
+  enabled: boolean;
+  minutes: number;
+  max_upload_bytes: number;
+  max_video_seconds: number;
+  analyses: number;
+  corrections: number;
+  policies: Array<GuestPolicy>;
+}
+
+export interface GuestPolicy {
+  id: string;
+  name: string;
+  summary: string;
+  rules: Array<string>;
+}
+
+export interface GuestStart {
+  policy: string;
+}
+
+export interface GuestStarted {
+  session: SessionResponse;
+  project_id: string;
 }
 
 export interface HTTPValidationError {

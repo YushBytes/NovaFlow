@@ -56,6 +56,7 @@ LOGIN_PATH = "/auth/login"
 SIGNUP_PATH = "/auth/signup"
 PASSWORD_PATH = "/auth/password"
 RECOVER_PATH = "/auth/recover"
+GUEST_PATH = "/auth/guest"
 
 
 def parse_limits(spec: str) -> list[RateLimitItem]:
@@ -232,6 +233,7 @@ def build_credential_rules(settings) -> dict[tuple[str, str], str]:
         ("POST", SIGNUP_PATH): settings.rate_limit_signup,
         ("POST", PASSWORD_PATH): settings.rate_limit_password,
         ("POST", RECOVER_PATH): settings.rate_limit_password,
+        ("POST", GUEST_PATH): settings.rate_limit_signup,
     }
 
 

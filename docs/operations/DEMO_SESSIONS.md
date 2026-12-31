@@ -38,6 +38,17 @@ python scripts/demo_session.py stop --wipe      # delete demo data and accounts
 
 The first run generates `.env.demo` (separate secrets, never printed, git-ignored).
 
+### Live demo without an account (ADR 0034)
+
+```powershell
+python scripts/demo_session.py local --guest    # http://localhost:8080/demo
+python scripts/guest_demo_check.py              # real models, about 10-20 min
+```
+
+Anyone who reaches the page can analyse a short clip with the real models,
+within fixed budgets. `start --guest` offers the same behind the email gate.
+Without `--guest`, `/demo` says the live demo is not running.
+
 ## A remote session
 
 ```powershell

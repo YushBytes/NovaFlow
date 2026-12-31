@@ -45,6 +45,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import PyMongoError
 
 import frame_store
+import guest
 import ownership
 import pipeline
 import project_repo
@@ -795,12 +796,16 @@ async def complete_upload(video_id: str, body: UploadComplete, user: dict = Depe
     error = code = None
     if body.start_analysis and coerce(record.get("status")).value == "uploaded":
         try:
+            if user.get("guest"):  # starting here costs the same as POST .../analysis
+                await guest.charge(user["sub"], *guest.BUDGETS["POST", "/videos/{video_id}/analysis"])
             record = await pipeline.submit(video_id, allow_retry=False)
             started = True
         except pipeline.PipelineError as exc:
             # The upload is accepted either way; the reason is reported, and
             # the owner can start analysis explicitly later.
             error, code = str(exc), exc.code
+        except ApiError as exc:
+            error, code = exc.detail, exc.code
     return UploadCompleted(video=await _view(record, user), analysis_started=started,
                            analysis_error=error, analysis_error_code=code)
 

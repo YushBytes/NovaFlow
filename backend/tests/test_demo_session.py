@@ -94,3 +94,15 @@ def test_a_cloudflared_without_allowed_mail_is_refused(monkeypatch):
     monkeypatch.setattr(demo.subprocess, "run", lambda *a, **k: next(outputs))
     with pytest.raises(demo.DemoError, match="allowed-mail"):
         demo.cloudflared_binary()
+
+
+def test_the_guest_demo_is_opt_in_and_always_smaller(monkeypatch):
+    assert "DEMO_GUEST" not in demo._env("http://localhost:8080")
+    monkeypatch.setattr(demo, "GUEST", True)
+    env = demo._env("http://localhost:8080")
+    assert env["DEMO_GUEST"] == "true"
+    assert int(env["DEMO_MAX_UPLOAD_BYTES"]) < 94371840 and int(env["DEMO_MAX_VIDEO_SECONDS"]) < 30
+
+
+def test_a_remote_guest_session_still_needs_the_mail_gate():
+    assert demo.main(["start", "--guest", "--confirm-public"]) == 1

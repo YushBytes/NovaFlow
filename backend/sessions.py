@@ -98,7 +98,8 @@ async def ensure_indexes(database=None) -> None:
     await collection.create_index("expires_at", expireAfterSeconds=0)
 
 
-async def create(username: str, auth_epoch: int) -> tuple[str, Session]:
+async def create(username: str, auth_epoch: int, not_after: datetime | None = None
+                 ) -> tuple[str, Session]:
     """Store a new session and return (raw token for the cookie, session).
 
     Always a NEW random value: a session id is never accepted from the client,
@@ -109,6 +110,8 @@ async def create(username: str, auth_epoch: int) -> tuple[str, Session]:
     token = secrets.token_urlsafe(_TOKEN_BYTES)
     csrf_token = secrets.token_urlsafe(_TOKEN_BYTES)
     expires_at = now + timedelta(minutes=settings.session_absolute_minutes)
+    if not_after is not None:
+        expires_at = min(expires_at, not_after)
     document = {
         "_id": ObjectId(),
         "token_hash": token_digest(token),
@@ -135,6 +138,10 @@ def _active_document(document: dict | None, user: dict | None) -> bool:
     now = _now()
     if document.get("revoked_at") is not None:
         return False
+    if user.get("guest"):  # ADR 0034: ends with the account, or when guests are switched off
+        ends = _aware(user.get("guest_expires_at"))
+        if not settings.guest_access or ends is None or now >= ends:
+            return False
     expires_at = _aware(document.get("expires_at"))
     if expires_at is None or now >= expires_at:
         return False

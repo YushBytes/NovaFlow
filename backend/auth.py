@@ -268,7 +268,7 @@ async def get_current_user(
 ) -> dict:
     """Resolve the caller from the session cookie, or raise.
 
-    Returns {"sub": username, "role": role, "sid": session id}. The role is
+    Returns {"sub": username, "role", "sid": session id, "guest"}. The role is
     read from the account record on every request, so a role change applies
     immediately. Unsafe methods must also present the session's CSRF token.
     """
@@ -282,9 +282,13 @@ async def get_current_user(
         raise _not_authenticated()
     if request.method not in SAFE_METHODS and not _csrf_ok(request, session):
         raise ApiError(status.HTTP_403_FORBIDDEN, "csrf_failed", "CSRF token missing or invalid")
+    if user.get("guest"):
+        import guest  # imports this module
+
+        await guest.enforce(request, user)
     request.state.session = session
     request.state.user = user
-    return {"sub": session.username, "role": role, "sid": session.id}
+    return {"sub": session.username, "role": role, "sid": session.id, "guest": bool(user.get("guest"))}
 
 
 def require_roles(*roles: str) -> Callable:
@@ -507,6 +511,8 @@ class AccountResponse(BaseModel):
     display_name: str
     role: str
     created_at: datetime | None
+    # A limited, self-deleting live-demo account (ADR 0034).
+    guest: bool
 
 
 class AccountDetailResponse(AccountResponse):
@@ -530,12 +536,14 @@ def _account(user: dict) -> AccountResponse:
         display_name=user.get("display_name") or user["username"],
         role=user["role"],
         created_at=created,
+        guest=bool(user.get("guest")),
     )
 
 
 async def _start_session(response: Response, user: dict) -> SessionResponse:
     try:
-        token, session = await sessions.create(user["username"], user.get("auth_epoch", 0))
+        token, session = await sessions.create(
+            user["username"], user.get("auth_epoch", 0), user.get("guest_expires_at"))
     except sessions.SessionStoreUnavailable:
         raise _service_unavailable()
     _set_session_cookie(response, token, session.expires_at)

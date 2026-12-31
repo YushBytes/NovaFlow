@@ -417,6 +417,7 @@ class Worker:
             return
         self._last_recovery_at = now
 
+        import guest
         import pipeline
         import video_uploads
 
@@ -438,6 +439,12 @@ class Worker:
                 logger.info("Upload sweep: %s", swept)
         except Exception:
             logger.exception("Upload sweep failed")
+        try:
+            erased = await guest.sweep()
+            if erased:
+                logger.info("Erased %d expired guest(s)", erased)
+        except Exception:
+            logger.exception("Guest sweep failed")
         await self._recover_remediations()
 
     async def _recover_remediations(self) -> None:

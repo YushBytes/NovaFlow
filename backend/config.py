@@ -990,6 +990,22 @@ def load_signup_mode() -> str:
     return value
 
 
+def load_guest_access() -> bool:
+    """Whether anyone may start a limited live-demo account (ADR 0034). Off
+    unless asked for. Turning it off also ends every guest session at once."""
+    return _bool_env("GUEST_ACCESS", False)
+
+
+def load_guest_ttl_minutes() -> int:
+    """How long a guest and everything they stored exists."""
+    return _int_env("GUEST_TTL_MINUTES", 120, minimum=5)
+
+
+def load_guest_sessions_per_day() -> int:
+    """New guests per UTC day across the whole deployment: the cost ceiling."""
+    return _int_env("GUEST_SESSIONS_PER_DAY", 20, minimum=1)
+
+
 def load_rate_limit_password() -> str:
     return _validate_limit_string(
         "RATE_LIMIT_PASSWORD",
@@ -1468,6 +1484,9 @@ class Settings:
         self.rate_limit_login = load_rate_limit_login()
         self.rate_limit_signup = load_rate_limit_signup()
         self.signup_mode = load_signup_mode()
+        self.guest_access = load_guest_access()
+        self.guest_ttl_minutes = load_guest_ttl_minutes()
+        self.guest_sessions_per_day = load_guest_sessions_per_day()
         self.rate_limit_password = load_rate_limit_password()
         self.login_failures_per_account = load_login_failures_per_account()
         self.trusted_proxy_count = load_trusted_proxy_count()
@@ -1521,6 +1540,7 @@ class Settings:
             f"rate_limit_login={self.rate_limit_login!r}, "
             f"rate_limit_signup={self.rate_limit_signup!r}, "
             f"signup_mode={self.signup_mode!r}, "
+            f"guest_access={self.guest_access}, "
             f"trusted_proxy_count={self.trusted_proxy_count}, "
             f"expose_docs={self.expose_docs}, jwt_secret=<redacted>)"
         )

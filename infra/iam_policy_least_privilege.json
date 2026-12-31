@@ -188,6 +188,23 @@
       }
     },
     {
+      "Sid": "S3EraseGuestVersions",
+      "_comment": [
+        "ONLY for a deployment with GUEST_ACCESS=true (ADR 0034); remove it",
+        "otherwise. Erasing a guest deletes every stored version, not only the",
+        "current one, so the role must list and delete versions."
+      ],
+      "Effect": "Allow",
+      "Action": [
+        "s3:DeleteObjectVersion",
+        "s3:ListBucketVersions"
+      ],
+      "Resource": [
+        "arn:aws:s3:::${S3_BUCKET_NAME}",
+        "arn:aws:s3:::${S3_BUCKET_NAME}/*"
+      ]
+    },
+    {
       "Sid": "DynamoDbFramesTable",
       "_comment": [
         "Phase 3: frame results live in MongoDB (ADR 0009). Only",

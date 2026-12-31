@@ -20,7 +20,7 @@ x-demo-env: &demo-env
   API_URL: /api
   # 90 MiB, below the tunnel's 100 MB request limit. Normal local use keeps
   # the 100 MiB default.
-  MAX_UPLOAD_BYTES: "94371840"
+  MAX_UPLOAD_BYTES: ${DEMO_MAX_UPLOAD_BYTES:-94371840}
   # Caddy is the one trusted hop; it sets X-Forwarded-For itself.
   TRUSTED_PROXY_COUNT: "1"
   # A fresh deployment that never used DynamoDB.
@@ -29,7 +29,10 @@ x-demo-env: &demo-env
   # Bounded work for a shared demo machine.
   MAX_ACTIVE_JOBS_PER_ACCOUNT: "1"
   MAX_QUEUED_JOBS: "3"
-  MAX_VIDEO_DURATION_SECONDS: "30"
+  MAX_VIDEO_DURATION_SECONDS: ${DEMO_MAX_VIDEO_SECONDS:-30}
+  # Live demo without an account (ADR 0034). Only `demo_session.py --guest`
+  # turns it on, together with the smaller limits above.
+  GUEST_ACCESS: ${DEMO_GUEST:-false}
   EXPOSE_API_DOCS: "false"
   # Accounts only for people the owner invites (ADR 0033), and shorter
   # sessions than the local default: a demo ends the same day.

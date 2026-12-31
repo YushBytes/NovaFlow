@@ -391,6 +391,18 @@ def delete_key(bucket: str | None, key: str | None) -> bool:
         return False
 
 
+def delete_prefix(bucket: str, prefix: str) -> None:
+    """Erase every object under `prefix`, INCLUDING old versions. Raises.
+
+    `delete_key` in a versioned bucket only hides an object behind a delete
+    marker; erasing someone's data has to remove the versions themselves.
+    """
+    client = s3_client()
+    for page in client.get_paginator("list_object_versions").paginate(Bucket=bucket, Prefix=prefix):
+        for item in [*page.get("Versions", ()), *page.get("DeleteMarkers", ())]:
+            client.delete_object(Bucket=bucket, Key=item["Key"], VersionId=item["VersionId"])
+
+
 # ---------------------------------------------------------------------------
 # Locating a source
 # ---------------------------------------------------------------------------
@@ -801,6 +813,7 @@ __all__ = (
     "UploadRejected",
     "content_type_for",
     "delete_key",
+    "delete_prefix",
     "fetch_source",
     "finalize_copy",
     "head",
