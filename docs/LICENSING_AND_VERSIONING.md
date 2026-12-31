@@ -31,7 +31,9 @@ MIT would also have worked; Apache-2.0 was preferred for its patent clause.
 ## Version
 
 Semantic Versioning. `v1.0.0` is a portfolio release: the local product is
-complete, cloud deployment is deferred, and cloud paths are unverified.
+complete, cloud deployment is deferred, and cloud paths are unverified. `v1.1.0`
+(2026-12-31) adds the local live demo; it changes nothing about hosting. The
+number is kept in `frontend/package.json`, its lock file and `GET /health`.
 
 ## Repository name
 

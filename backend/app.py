@@ -321,7 +321,7 @@ async def get_status():
     `/health/ready` are the Phase 6 probes and are what an orchestrator
     should use; this one is an unauthenticated banner and nothing more.
     """
-    return {"status": "online", "agent": "NovaFlow", "version": "2.0-aws"}
+    return {"status": "online", "agent": "NovaFlow", "version": "1.1.0"}
 
 
 # ---------------------------------------------------------------------------
