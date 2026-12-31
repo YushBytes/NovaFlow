@@ -13,6 +13,16 @@ settings or visibility, history rewrites.
 
 ## Current checkpoint
 
+- **Live demo and repository pass (2026-12-31).** Visitors can run the real
+  models without an account (ADR 0034): built, tested and checked end to end on
+  this laptop; hosted nowhere. D-018 fixed (a script renamed `.mp4`). Added
+  CHANGELOG, SECURITY, CONTRIBUTING and a troubleshooting guide; history moved
+  from `CLAUDE.md` to `docs/history/`. **Waiting for the owner:** a host and
+  budget for the live demo, the `v1.1.0` tag, and GitHub's private vulnerability
+  reporting switch.
+  Evidence: backend 1,942 passed; Vitest 315; mocked browser 64 passed, 2
+  skipped; 8 real-model tests; `scripts/guest_demo_check.py` 0 failures.
+
 - **Portfolio closure (2026-12-26).** README rebuilt to the owner's template with
   a demo GIF; `docs/ENGINEERING_OVERVIEW.md` added; stale documents marked
   historical; two folders of outdated screenshots removed (in history at

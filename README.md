@@ -20,7 +20,9 @@ results come from a real saved run, with waiting cut.*
 [full recording, 1 min 52 s](https://yushbytes.github.io/NovaFlow/#recording)
 
 "Try me" replays saved results of real local-AI runs; nothing is analysed while
-you click. The application itself is not hosted: run it on your own computer.
+you click. To check **your own clip with the models running live**, start the
+[live demo](#live-demo-on-your-own-clip) on your computer. The application is not
+hosted yet.
 
 ## Features
 
@@ -99,6 +101,19 @@ Every optional setting is explained in [`.env.example`](.env.example).
 A 6-second advert takes about 71 seconds on the test laptop, and an 18-second
 one takes 4.5 to 5.5 minutes.
 
+### Live demo on your own clip
+
+No account needed. Pick a ready-made policy, upload a clip of up to 15 seconds,
+approve a correction and see it checked again:
+
+```powershell
+python scripts/demo_session.py local --guest   # http://localhost:8080/demo
+python scripts/demo_session.py stop --wipe     # stop it and delete its data
+```
+
+Each visitor gets 3 analyses and 3 corrections in a private workspace that is
+erased after two hours ([limits and threats](docs/architecture/decisions/0034-guest-access-live-demo.md)).
+
 ## Screenshots
 
 | Issues and evidence | Correction preview |
@@ -163,7 +178,7 @@ Three kinds of evidence are kept apart:
 
 - **Real AI evaluation:** the table above.
   [Method and every known miss](docs/quality/PRODUCT_QUALITY_REPORT.md).
-- **Automated tests:** 2,323 pass on every push. They check the software with a
+- **Automated tests:** 2,361 pass on every push. They check the software with a
   scripted model, so they say nothing about AI accuracy.
 - **"Try me":** a replay of [saved real results](site/media/try/run.json).
 
@@ -178,7 +193,17 @@ Three kinds of evidence are kept apart:
 - Nine CI jobs run tests, dependency audits and a secret scan on every push.
 
 Details: [security assessment](docs/quality/SECURITY_ASSESSMENT.md) ·
+[threat model](docs/security/THREAT_MODEL.md) ·
 [operations, backup and restore](docs/operations/OPERATIONS.md).
+
+## Deployment
+
+Docker Compose runs everything on one machine. For a server, follow the
+[runbook](docs/operations/DEPLOYMENT_RUNBOOK.md): checks before starting,
+backup, restore and rollback. Hosting needs a machine that can hold a 3.4 GB
+vision model, which no free service offers reliably
+([comparison](docs/operations/ZERO_COST_DEPLOYMENT_FEASIBILITY.md)). Something
+not working? See [troubleshooting](docs/operations/TROUBLESHOOTING.md).
 
 ## Running the Tests
 
@@ -225,8 +250,10 @@ All documents: [documentation index](docs/README.md).
 
 ## Contributing
 
-Bug reports and questions are welcome as GitHub issues. Please open an issue
-before starting a pull request.
+Bug reports and questions are welcome as GitHub issues. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) before a pull request, and
+[SECURITY.md](SECURITY.md) before reporting a vulnerability. What changed:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
