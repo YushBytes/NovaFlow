@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-31",
+ "script": "scripts/guest_demo_check.py",
+ "model": "qwen3.5:4b (Ollama)",
+ "clip": "frontend/public/sample/original.mp4, 12 s",
+ "host": "Ryzen 5 5600H, 15.3 GB RAM, Radeon RX 5500M 4 GB; about 14 GB of memory already in use",
+ "run": {
+  "analysis_seconds": 154,
+  "issues": [
+   [
+    "No Zestra branding",
+    "0:05\u20130:09",
+    "text_confirmed"
+   ],
+   [
+    "Recycling notice",
+    "Whole video",
+    "text_not_found"
+   ],
+   [
+    "No clinical claims",
+    "0:00\u20130:04",
+    "needs_confirmation"
+   ],
+   [
+    "No clinical claims",
+    "0:09\u20130:12",
+    "text_confirmed"
+   ]
+  ],
+  "correction_seconds": 88,
+  "verification": {
+   "outcome": "verified",
+   "result": "target_resolved_other_findings"
+  },
+  "erased_after_seconds": 678
+ },
+ "browser_run": {
+  "analysis_seconds": 110.2,
+  "correction_analysis_seconds": 114.4
+ },
+ "model_load_seconds_cold": 14.4,
+ "model_memory_gb": 3.07,
+ "model_memory_on_gpu_gb": 1.92,
+ "peak_container_memory_mib": {
+  "worker": 552,
+  "mongo": 607,
+  "s3": 195,
+  "frontend": 108,
+  "api": 100,
+  "proxy": 28
+ },
+ "host_memory_used_gb": {
+  "median": 14.4,
+  "peak": 15.1
+ },
+ "host_cpu_percent_while_model_loaded": {
+  "median": 82,
+  "peak": 100
+ }
+}

@@ -96,6 +96,26 @@ analyses one person's video, another person's assisted review waits too.
 | Laptop asleep | Everything stops, and continues on waking. A tunnel would drop |
 | Model not running | The job fails with a readable reason and can be retried |
 
+## The live demo, measured 2026-12-31
+
+`scripts/guest_demo_check.py` and a browser run, with the 12-second sample
+advert ([raw figures](../evaluation/guest-demo-2026-12-31.json)):
+
+| Step | Script | Browser |
+| :-- | --: | --: |
+| Upload to finished analysis | 154 s | 110 s |
+| Corrected video built and checked again | 88 s | about 114 s |
+| Loading the vision model from disk | 14 s | - |
+
+- The model takes 3.1 GB, 1.9 GB of it on the small GPU. The processor stood at
+  82% (median) and the laptop's memory at 14-15 GB of 15.3 GB.
+- **Time goes to the vision model.** Everything else in the worker fits in
+  552 MiB, so no code change would make the demo noticeably faster. A better GPU
+  would.
+- **Results vary slightly between runs.** Both found the three planted problems.
+  The script's run also listed an opening scene as a possible health claim,
+  marked "needs confirmation": a false alarm.
+
 ## Not measured
 
 More than one worker, more than 50 clients, a machine with a dedicated GPU, and
