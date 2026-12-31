@@ -1,0 +1,26 @@
+{
+ "analysis_seconds": 97,
+ "issues": [
+  [
+   "No Zestra branding",
+   "0:05\u20130:09",
+   "text_confirmed"
+  ],
+  [
+   "Recycling notice",
+   "Whole video",
+   "text_not_found"
+  ],
+  [
+   "No clinical claims",
+   "0:09\u20130:12",
+   "text_confirmed"
+  ]
+ ],
+ "correction_seconds": 97,
+ "verification": {
+  "outcome": "verified",
+  "result": "target_resolved_other_findings"
+ },
+ "erased_after_seconds": 730
+}

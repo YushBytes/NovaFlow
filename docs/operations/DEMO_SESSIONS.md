@@ -47,7 +47,12 @@ python scripts/guest_demo_check.py              # real models, about 10-20 min
 
 Anyone who reaches the page can analyse a short clip with the real models,
 within fixed budgets. `start --guest` offers the same behind the email gate.
-Without `--guest`, `/demo` says the live demo is not running.
+Without `--guest`, `/demo` says the live demo is not running. Each client can
+open 3 workspaces a day (20 on your own computer), and an analysis is stopped
+after 15 minutes ([ADR 0035](../architecture/decisions/0035-fair-demo-limits-and-faster-analysis.md)).
+
+**Emergency stop:** `python scripts/demo_session.py stop`. To keep the app running
+but end and erase every guest, start it again without `--guest`.
 
 ## A remote session
 
@@ -134,6 +139,17 @@ only).
   2. The page goes to `https://yushbytes.github.io/NovaFlow/`.
 - The page states by hand that the full app is not hosted. Update it if that
   changes; it is not a live health check.
+
+## Verification record (2026-12-31, v1.1.0)
+
+Local only, in production mode, with `--guest`. No remote session has been run.
+
+| Check | Result |
+| :-- | :-- |
+| Production preflight | 84 settings, 0 refused |
+| `scripts/guest_demo_check.py`, real models | 0 failures ([raw](../evaluation/guest-demo-v1.1.0.json)). Erasure waits until upload permissions expire: 730 s |
+| `scripts/audit_api.py` / `scripts/audit_demo_proxy.py` | 52/52 / 28/28 |
+| Restarted without `--guest` while a guest was signed in | the old session answered 401, a new guest 404, and no guest data was left within seconds |
 
 ## Verification record (2026-12-23)
 

@@ -43,6 +43,8 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -132,6 +134,8 @@ def _env(origin: str) -> dict:
     env = {**os.environ, **_paths_from_main_env(), "DEMO_ORIGIN": origin, "DEMO_PORT": str(PORT)}
     if GUEST:
         env.update(GUEST_LIMITS)
+        if origin == LOCAL_ORIGIN:  # everyone on this computer has one address
+            env["DEMO_GUEST_PER_CLIENT"] = "20"
     return env
 
 
@@ -148,14 +152,16 @@ def ensure_secrets() -> None:
 
 
 def preflight(origin: str) -> None:
-    """The production preflight with the API's real resolved environment."""
-    config = json.loads(compose("config", "--format", "json", origin=origin, capture=True).stdout)
-    api_env = {k: str(v) for k, v in config["services"]["api"]["environment"].items()}
-    env = {"PATH": os.environ.get("PATH", ""), "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""), **api_env}
-    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "preflight.py")], env=env,
-                            capture_output=True, text=True)
+    """The production preflight, inside the API image with the API's own
+    environment. Not on this computer: a visitor has Docker and Python, not
+    the backend's packages."""
+    result = compose("run", "--rm", "--no-deps", "-T", "-v",
+                     f"{(ROOT / 'scripts' / 'preflight.py').as_posix()}:/app/preflight.py:ro",
+                     "api", "python", "/app/preflight.py", origin=origin, check=False, capture=True)
     print(result.stdout.strip())
     if result.returncode != 0 or "NOVAFLOW_ENV=production" not in result.stdout:
+        if not result.stdout.strip():  # it never ran: say why (it prints no values)
+            print(result.stderr.strip()[-600:], file=sys.stderr)
         raise DemoError("production preflight refused the demo configuration")
 
 
@@ -167,15 +173,28 @@ def check_exposure() -> None:
         raise DemoError(f"refusing: services published beyond the loopback proxy: {bad}")
 
 
-def wait_ready(timeout: float = 600) -> None:
-    import httpx
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args, **_kwargs):
+        return None
 
+
+def fetch(url: str, timeout: float) -> tuple[int, str]:
+    """Status and text of a GET. Standard library only: this script must run on
+    a computer that has just Docker and Python. Redirects are not followed."""
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(url, timeout=timeout) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")
+
+
+def wait_ready(timeout: float = 600) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            ready = httpx.get(f"{LOCAL}/api/health/ready", timeout=5)
-            page = httpx.get(f"{LOCAL}/", timeout=10)
-            if ready.status_code == 200 and all(c["ok"] for c in ready.json()["checks"]) and page.status_code == 200:
+            ready, body = fetch(f"{LOCAL}/api/health/ready", 5)
+            page, _ = fetch(f"{LOCAL}/", 10)
+            if ready == 200 and all(c["ok"] for c in json.loads(body)["checks"]) and page == 200:
                 return
         except Exception:
             pass
@@ -190,8 +209,9 @@ def bring_up(origin: str, fresh: bool) -> None:
     os.environ["NOVAFLOW_BUILD_ROOT"] = stage().as_posix()
     if fresh:
         compose("down", "-v", "--remove-orphans", check=False)
+    compose("build", origin=origin)
     preflight(origin)
-    compose("up", "-d", "--build", origin=origin)
+    compose("up", "-d", origin=origin)
     check_exposure()
     wait_ready()
 
@@ -213,8 +233,6 @@ def cloudflared_binary() -> str:
 
 
 def start_tunnel(binary: str, emails: list[str]) -> tuple[subprocess.Popen, str]:
-    import httpx
-
     args = [binary, "tunnel", "--no-autoupdate", "--url", LOCAL]
     for email in emails:
         args += ["--allowed-mail", email]
@@ -233,8 +251,8 @@ def start_tunnel(binary: str, emails: list[str]) -> tuple[subprocess.Popen, str]
     deadline = time.time() + 120
     while time.time() < deadline:
         try:
-            r = httpx.get(host + "/", follow_redirects=False, timeout=10)
-            state = gate_state(r.status_code, r.text[:20000])
+            status, body = fetch(host + "/", 10)
+            state = gate_state(status, body[:20000])
         except Exception:
             state = "unknown"
         if state == "open":
@@ -360,14 +378,12 @@ def cmd_account(args) -> int:
 
 
 def cmd_status(_args) -> int:
-    import httpx
-
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else None
     print("session:", json.dumps(state) if state else "none")
     try:
-        ready = httpx.get(f"{LOCAL}/api/health/ready", timeout=5)
-        workers = httpx.get(f"{LOCAL}/api/health/worker", timeout=5).json()
-        print(f"stack: ready={ready.status_code == 200} live_workers={workers.get('live_workers')}")
+        ready, _ = fetch(f"{LOCAL}/api/health/ready", 5)
+        workers = json.loads(fetch(f"{LOCAL}/api/health/worker", 5)[1])
+        print(f"stack: ready={ready == 200} live_workers={workers.get('live_workers')}")
     except Exception:
         print("stack: not reachable")
     return 0

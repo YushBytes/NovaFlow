@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib.util
+import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -106,3 +108,47 @@ def test_the_guest_demo_is_opt_in_and_always_smaller(monkeypatch):
 
 def test_a_remote_guest_session_still_needs_the_mail_gate():
     assert demo.main(["start", "--guest", "--confirm-public"]) == 1
+
+
+def test_a_remote_guest_demo_keeps_the_small_share_per_visitor(monkeypatch):
+    monkeypatch.setattr(demo, "GUEST", True)
+    assert demo._env("http://localhost:8080")["DEMO_GUEST_PER_CLIENT"] == "20"
+    assert "DEMO_GUEST_PER_CLIENT" not in demo._env("https://a-b.trycloudflare.com")
+
+
+def test_one_visitor_cannot_fill_the_queue():
+    """Each guest runs one job at a time, so more queue places than daily guests per client."""
+    text = (demo.ROOT / "compose.demo.yaml").read_text(encoding="utf-8")
+    number = lambda pattern: int(re.search(pattern, text).group(1))  # noqa: E731
+    assert number(r'MAX_ACTIVE_JOBS_PER_ACCOUNT: "(\d+)"') == 1
+    assert number(r'MAX_QUEUED_JOBS: "(\d+)"') > number(r"DEMO_GUEST_PER_CLIENT:-(\d+)")
+
+
+@pytest.mark.parametrize("name", ["demo_session", "build_context", "init_local_env"])
+def test_a_first_time_visitor_needs_only_docker_and_python(name):
+    """The README's one command failed without the backend's packages."""
+    import ast
+
+    tree = ast.parse(SCRIPT.with_name(f"{name}.py").read_text(encoding="utf-8"))
+    used = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    used |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    assert used <= set(sys.stdlib_module_names) | {"build_context"}
+
+
+def test_a_redirect_from_the_tunnel_gate_is_seen_not_followed():
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from threading import Thread
+
+    class Gate(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(302)
+            self.send_header("Location", "https://example.invalid/login")
+            self.end_headers()
+
+        def log_message(self, *_args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Gate)
+    Thread(target=server.handle_request, daemon=True).start()
+    assert demo.fetch(f"http://127.0.0.1:{server.server_port}/", 5)[0] == 302
+    server.server_close()
