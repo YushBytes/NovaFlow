@@ -2,16 +2,16 @@
 
 ## Report a vulnerability
 
-Please do not put details in a public issue. Open an issue titled "Security
-contact" that says only which part is affected; you will get a private way to
-send the rest. Then say what you did, what happened, and which commit you tested.
+[Report it privately](https://github.com/YushBytes/NovaFlow/security/advisories/new)
+(GitHub account needed). Only the maintainer sees it. Please do not open a public
+issue. Say what you did, what happened, and which commit you tested.
 
 This is a personal project, so there is no guaranteed response time and no
 bounty.
 
 ## Supported version
 
-Only the latest commit on `main`.
+The latest release and the latest commit on `main`.
 
 ## Scope
 

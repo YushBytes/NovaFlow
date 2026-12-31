@@ -139,11 +139,20 @@ four packages and any `import jose` out. The original proposal follows.
   1. Rotate `JWT_SECRET_KEY` in any environment that ever used that literal.
   2. Revoke the previously exposed 21st.dev API key, if not already done.
 
-### Open advisories (2026-12-24)
+### Open advisories (checked again 2026-12-31)
 
 | Package | Advisory | Reachable here? | Action |
 | :-- | :-- | :-- | :-- |
-| pillow 13.0.0 (via the OCR and image engines) | CVE-2026-137940: `ImageMath` divide or modulo by -1 can crash the process | No. Neither NovaFlow nor any installed package outside Pillow imports `ImageMath` | Upgrade when a fixed release exists; 13.0.0 is the newest |
+| pillow 13.0.0 (via the OCR and image engines) | CVE-2026-137940: `ImageMath` divide or modulo by -1 can crash the process | No. A search of the code and of every installed package finds `ImageMath` only in Pillow itself, and nothing calls it with user input | Upgrade when a fixed release exists; 13.0.0 is the newest and PyPI lists no fix |
+
+- **Not hidden.** `security.yml` first prints every advisory, this one included.
+  A second step then fails the job for any advisory other than this one. Until
+  2026-12-31 the job passed whatever it found.
+- **If it became reachable:** images are decoded in the worker and API containers,
+  so the effect is a crashed process. A job is then retried by another attempt.
+- **Upgrade plan:** Dependabot does not watch this repository, so check with each
+  release. When a fix appears, raise the pin, regenerate both locks (section 7) and
+  run the text-recognition tests.
 
 `npm audit --omit=dev`: 0 vulnerabilities.
 

@@ -57,16 +57,19 @@ jobs:
         # pinned and hashed, so pip-audit needs no resolver.
         #
         # Known findings are assessed in docs/security/DEPENDENCY_SECURITY.md.
-        # As of 2026-12-24: pillow 13.0.0, CVE-2026-137940, no fix published
-        # and not reachable (nothing here uses PIL.ImageMath).
-        #
-        # `continue-on-error` because an advisory without a fix would make this
-        # permanently red and train everyone to ignore it. The step prints every
-        # finding, and the summary below is what a reviewer reads.
+        # This step prints every finding and never fails; the next one is the gate.
         continue-on-error: true
         run: |
           pip-audit -r backend/requirements.lock --disable-pip --desc --progress-spinner off \
             --format columns | tee python-audit.txt
+
+      - name: Fail on any advisory that has not been assessed
+        # One exception, checked 2026-12-31: pillow 13.0.0, CVE-2026-137940. No
+        # fix is published and nothing here uses PIL.ImageMath. Remove it when a
+        # fixed release exists.
+        run: |
+          pip-audit -r backend/requirements.lock --disable-pip --progress-spinner off \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       - name: Summarise
         if: always()
