@@ -899,6 +899,15 @@ def session_headers(database, username, role="client", **user_fields):
 
 
 @pytest.fixture(autouse=True)
+def _forget_recent_text():
+    """Tests swap the text engine; a reading kept from another test would hide it."""
+    import media_text
+
+    media_text._ocr_recent.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _reset_account_throttle():
     import auth
 

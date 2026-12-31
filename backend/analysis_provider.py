@@ -676,6 +676,19 @@ class OllamaProvider:
         except local_llm.LocalModelError:
             return self.model
 
+    def warm_up(self, policy, brand_names=()) -> None:
+        """Load the weights and read the instructions while the video is still
+        being prepared (ADR 0035). Same window as `analyze`, or it would load
+        twice. A failure here is reported by the first real frame instead."""
+        import local_llm
+
+        system = native_box_prompt(policy.system_prompt if policy is not None else system_prompt(brand_names))
+        try:
+            self._chat([{"role": "system", "content": system}], model=self.model, max_tokens=1,
+                       num_ctx=context_window(system, config.load_bedrock_max_output_tokens()))
+        except local_llm.LocalModelError as exc:
+            logger.warning("Model warm-up failed: %s", exc.code)
+
     def analyze(self, image_bytes: bytes, context: FrameContext) -> Outcome:
         import base64
 

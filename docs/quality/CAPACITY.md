@@ -1,7 +1,7 @@
 # Capacity: what one laptop can serve (2026-12-24)
 
 Measured on the owner's laptop: Ryzen 5 5600H (6 cores, 12 threads), 15.3 GB
-RAM, integrated Radeon GPU, Windows 11 with Docker Desktop, `qwen3.5:4b`
+RAM, Radeon RX 5500M with 4 GB, Windows 11 with Docker Desktop, `qwen3.5:4b`
 through Ollama. These figures describe this machine and must not be scaled to
 another one.
 
@@ -24,7 +24,7 @@ another one.
 | Correct, render and analyse again, 6 s | 61-97 s | 98-173 s |
 | Correct, render and analyse again, 18 s | 231-292 s | 366-466 s |
 | One photograph, mean / 95th percentile | - | 42 s / 71 s |
-| One picture, integrated GPU helping / processor only | about 24 s / 32 s | - |
+| One picture, graphics card helping / processor only | about 24 s / 32 s | - |
 
 The right-hand column is from this phase: an unrelated training job kept most
 of the processor and memory for hours. Nothing failed; everything took up to
@@ -72,9 +72,48 @@ more processes.
 - **Minimum to run it:** 16 GB RAM with about 6 GB free, 4 modern cores,
   20 GB of free disk.
 
+## Faster analysis, measured 2026-12-31
+
+Same laptop, same 12-second sample advert, before and after in turn, with the
+model unloaded before each run
+([raw figures](../evaluation/profile-2026-12-31.json)).
+
+| | Before | After | Result |
+| :-- | --: | --: | :-- |
+| First analysis, model not loaded | 106-124 s, mean 113.5 (4 runs) | 95-107 s, mean 102.1 (3 runs) | About 10% faster; faster in each of the three pairs |
+| Text recognition in the second analysis | 13-21 s | 7-10 s | About half |
+| Whole second analysis, model loaded | 75-90 s | 70, 79 and 106 s | **No reliable gain.** The model takes a different number of pictures from run to run |
+
+Every run found the same planted issues and reached the same verdict. Three or
+four runs are few, so treat 10% as approximate.
+
+**Where the time goes** (first analysis, before):
+
+| Step | Seconds |
+| :-- | --: |
+| Vision model: writing answers | 41-46 |
+| Vision model: reading prompt and picture | 36-39 |
+| Vision model: loading from disk, once | 15-20 |
+| Text recognition, 21 pictures | 14-20 |
+| Download, checks, scene cuts, frames, storage | under 2.5 in all |
+| Rendering a correction | 1.5-2.4 |
+| Speech: 6 s of audio, first time / later | 6.8 / 1.3 |
+
+The check of a corrected video is a second full analysis, so it costs the same.
+Text recognition runs beside the model, so the steps add up to more than the
+total.
+
+**What was changed:** a frame's text is read once, and the model loads while the
+video is prepared. **What already existed:** unchanged pictures reuse the first
+answer, and all models stay loaded between jobs. **What was left alone:**
+batching, smaller pictures and shorter answers would save more, but they change
+what the model sees or says, so accuracy would have to be measured again
+([ADR 0035](../architecture/decisions/0035-fair-demo-limits-and-faster-analysis.md)).
+
 ## When it is full
 
-Tested on the production-mode stack, whose queue limit is 3 (500 by default):
+Tested on the production-mode stack with a queue limit of 3. The demo now allows
+4, and the default is 500:
 
 - With the queue full, four more accounts asked for an analysis. Each got
   `503 queue_full`, "NovaFlow is busy", and `Retry-After: 60`.

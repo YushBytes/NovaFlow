@@ -212,6 +212,24 @@ def test_frames_are_downscaled_to_the_configured_edge(monkeypatch):
     assert max(image.shape[:2]) == 320
 
 
+def test_warming_up_uses_the_window_and_instructions_of_the_real_request():
+    seen = []
+
+    def chat(messages, **kwargs):
+        seen.append((messages[0], kwargs["model"], kwargs["num_ctx"]))
+        return _reply({"detections": []})
+
+    provider = OllamaProvider("m", chat=chat)
+    provider.warm_up(None)
+    provider.analyze(_frame(), FrameContext("v", 1, 1, 0.0))
+    assert seen[0] == seen[1]
+
+
+def test_a_failed_warm_up_is_left_to_the_first_frame():
+    OllamaProvider("m", chat=lambda *_a, **_k: _raise(local_llm.LocalModelError("OLLAMA_UNREACHABLE"))
+                   ).warm_up(None)
+
+
 def test_the_model_id_falls_back_to_the_name_when_the_runtime_is_down(monkeypatch):
     def down(model, **_):
         raise local_llm.LocalModelError("OLLAMA_UNREACHABLE", retryable=True)
@@ -410,7 +428,8 @@ def test_identical_frames_cost_one_model_call(fake_db, fake_s3, monkeypatch, tmp
     calls = []
 
     def chat(messages, **kwargs):
-        calls.append(1)
+        if len(messages) > 1:  # a request with a picture; the warm-up has none
+            calls.append(1)
         return _reply({"scene_description": "A red frame.", "recommendation": "",
                        "violations": [{"category": "unsafe_content", "description": "x",
                                        "risk_level": "high"}]})

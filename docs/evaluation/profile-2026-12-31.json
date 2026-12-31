@@ -1,0 +1,993 @@
+{
+ "date": "2026-12-31",
+ "clip": "frontend/public/sample/original.mp4 (12 s, 1 frame a second, no speech)",
+ "host": "Ryzen 5 5600H, Radeon RX 5500M 4 GB, 15 GB RAM",
+ "method": "scripts/profile_worker.py; model unloaded before each run; before and after alternate; pair 1 was run separately",
+ "runs": {
+  "before": [
+   [
+    {
+     "job": 1,
+     "total": 106.4,
+     "stages": {
+      "vision model": {
+       "seconds": 103.07,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 41.42,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 37.36,
+       "calls": 5
+      },
+      "vision model: load": {
+       "seconds": 14.72,
+       "calls": 5
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 14.66,
+       "calls": 1
+      },
+      "OCR": {
+       "seconds": 13.63,
+       "calls": 21
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 7.03,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 1.08,
+       "calls": 21
+      },
+      "download": {
+       "seconds": 0.48,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.14,
+       "calls": 2
+      },
+      "frame storage": {
+       "seconds": 0.12,
+       "calls": 12
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 1.5,
+     "stages": {
+      "correction render": {
+       "seconds": 1.4,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 74.5,
+     "stages": {
+      "vision model": {
+       "seconds": 73.71,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 32.88,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 30.31,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 12.84,
+       "calls": 19
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 5.69,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.3,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.1,
+       "calls": 2
+      },
+      "probe": {
+       "seconds": 0.1,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.1,
+       "calls": 12
+      },
+      "vision model: load": {
+       "seconds": 0.07,
+       "calls": 5
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 19
+      }
+     }
+    }
+   ],
+   [
+    {
+     "job": 1,
+     "total": 116.1,
+     "stages": {
+      "vision model": {
+       "seconds": 108.41,
+       "calls": 4
+      },
+      "vision model: eval": {
+       "seconds": 45.52,
+       "calls": 4
+      },
+      "vision model: prompt_eval": {
+       "seconds": 36.45,
+       "calls": 4
+      },
+      "OCR": {
+       "seconds": 19.74,
+       "calls": 21
+      },
+      "vision model: load": {
+       "seconds": 16.22,
+       "calls": 4
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 16.17,
+       "calls": 1
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 10.2,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.88,
+       "calls": 21
+      },
+      "scene cuts": {
+       "seconds": 0.51,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.5,
+       "calls": 1
+      },
+      "download": {
+       "seconds": 0.45,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.3,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.11,
+       "calls": 2
+      },
+      "frame storage": {
+       "seconds": 0.11,
+       "calls": 12
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 1.8,
+     "stages": {
+      "correction render": {
+       "seconds": 1.6,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 89.8,
+     "stages": {
+      "vision model": {
+       "seconds": 81.97,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 37.21,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 34.03,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 20.67,
+       "calls": 20
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 10.81,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.52,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.18,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.12,
+       "calls": 2
+      },
+      "probe": {
+       "seconds": 0.1,
+       "calls": 1
+      },
+      "vision model: load": {
+       "seconds": 0.09,
+       "calls": 5
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 20
+      }
+     }
+    }
+   ],
+   [
+    {
+     "job": 1,
+     "total": 124.2,
+     "stages": {
+      "vision model": {
+       "seconds": 116.1,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 46.28,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 39.23,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 19.96,
+       "calls": 21
+      },
+      "vision model: load": {
+       "seconds": 19.53,
+       "calls": 5
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 19.46,
+       "calls": 1
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 9.38,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 1.16,
+       "calls": 21
+      },
+      "download": {
+       "seconds": 0.44,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.3,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.12,
+       "calls": 2
+      },
+      "frame storage": {
+       "seconds": 0.1,
+       "calls": 12
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 2.4,
+     "stages": {
+      "correction render": {
+       "seconds": 2.13,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 87.3,
+     "stages": {
+      "vision model": {
+       "seconds": 81.86,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 37.02,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 33.54,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 19.11,
+       "calls": 20
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 7.78,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.45,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.12,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.09,
+       "calls": 2
+      },
+      "vision model: load": {
+       "seconds": 0.09,
+       "calls": 5
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 20
+      }
+     }
+    }
+   ],
+   [
+    {
+     "job": 1,
+     "total": 107.5,
+     "stages": {
+      "vision model": {
+       "seconds": 103.89,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 41.01,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 37.71,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 14.77,
+       "calls": 21
+      },
+      "vision model: load": {
+       "seconds": 14.55,
+       "calls": 5
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 14.49,
+       "calls": 1
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 7.39,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.94,
+       "calls": 21
+      },
+      "scene cuts": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "download": {
+       "seconds": 0.39,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.3,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.09,
+       "calls": 2
+      },
+      "frame storage": {
+       "seconds": 0.08,
+       "calls": 12
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 1.9,
+     "stages": {
+      "correction render": {
+       "seconds": 1.66,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 76.7,
+     "stages": {
+      "vision model": {
+       "seconds": 75.9,
+       "calls": 5
+      },
+      "vision model: prompt_eval": {
+       "seconds": 33.17,
+       "calls": 5
+      },
+      "vision model: eval": {
+       "seconds": 32.06,
+       "calls": 5
+      },
+      "OCR": {
+       "seconds": 13.46,
+       "calls": 20
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 5.36,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.3,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.1,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.09,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.08,
+       "calls": 2
+      },
+      "vision model: load": {
+       "seconds": 0.08,
+       "calls": 5
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 20
+      }
+     }
+    }
+   ]
+  ],
+  "after": [
+   [
+    {
+     "job": 1,
+     "total": 94.6,
+     "stages": {
+      "vision model": {
+       "seconds": 127.96,
+       "calls": 6
+      },
+      "vision model: eval": {
+       "seconds": 38.79,
+       "calls": 6
+      },
+      "vision model: prompt_eval": {
+       "seconds": 38.27,
+       "calls": 6
+      },
+      "vision model: load": {
+       "seconds": 22.17,
+       "calls": 6
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 22.07,
+       "calls": 2
+      },
+      "OCR": {
+       "seconds": 10.02,
+       "calls": 21
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 7.83,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.86,
+       "calls": 15
+      },
+      "scene cuts": {
+       "seconds": 0.61,
+       "calls": 1
+      },
+      "download": {
+       "seconds": 0.5,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.15,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.11,
+       "calls": 2
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 1.6,
+     "stages": {
+      "correction render": {
+       "seconds": 1.47,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 69.9,
+     "stages": {
+      "vision model": {
+       "seconds": 73.45,
+       "calls": 6
+      },
+      "vision model: prompt_eval": {
+       "seconds": 33.78,
+       "calls": 6
+      },
+      "vision model: eval": {
+       "seconds": 29.36,
+       "calls": 6
+      },
+      "OCR": {
+       "seconds": 6.83,
+       "calls": 20
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 5.32,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.71,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.11,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.11,
+       "calls": 2
+      },
+      "vision model: load": {
+       "seconds": 0.07,
+       "calls": 6
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 14
+      }
+     }
+    }
+   ],
+   [
+    {
+     "job": 1,
+     "total": 107.4,
+     "stages": {
+      "vision model": {
+       "seconds": 142.84,
+       "calls": 6
+      },
+      "vision model: eval": {
+       "seconds": 47.1,
+       "calls": 6
+      },
+      "vision model: prompt_eval": {
+       "seconds": 39.55,
+       "calls": 6
+      },
+      "vision model: load": {
+       "seconds": 24.57,
+       "calls": 6
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 24.39,
+       "calls": 2
+      },
+      "OCR": {
+       "seconds": 14.35,
+       "calls": 21
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 10.44,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 1.12,
+       "calls": 15
+      },
+      "scene cuts": {
+       "seconds": 0.52,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.51,
+       "calls": 1
+      },
+      "download": {
+       "seconds": 0.46,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.14,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.12,
+       "calls": 2
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 2.2,
+     "stages": {
+      "correction render": {
+       "seconds": 1.92,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 79.4,
+     "stages": {
+      "vision model": {
+       "seconds": 81.29,
+       "calls": 6
+      },
+      "vision model: eval": {
+       "seconds": 36.08,
+       "calls": 6
+      },
+      "vision model: prompt_eval": {
+       "seconds": 34.33,
+       "calls": 6
+      },
+      "OCR": {
+       "seconds": 9.64,
+       "calls": 20
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 7.12,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.61,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.51,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.41,
+       "calls": 1
+      },
+      "probe": {
+       "seconds": 0.1,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.1,
+       "calls": 12
+      },
+      "repeat detection": {
+       "seconds": 0.1,
+       "calls": 2
+      },
+      "vision model: load": {
+       "seconds": 0.08,
+       "calls": 6
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 14
+      }
+     }
+    }
+   ],
+   [
+    {
+     "job": 1,
+     "total": 104.3,
+     "stages": {
+      "vision model": {
+       "seconds": 135.33,
+       "calls": 6
+      },
+      "vision model: eval": {
+       "seconds": 43.33,
+       "calls": 6
+      },
+      "vision model: prompt_eval": {
+       "seconds": 39.21,
+       "calls": 6
+      },
+      "vision model: load": {
+       "seconds": 23.36,
+       "calls": 6
+      },
+      "vision model: weights loaded (num_ctx 4096)": {
+       "seconds": 23.26,
+       "calls": 2
+      },
+      "OCR": {
+       "seconds": 18.19,
+       "calls": 21
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 13.13,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 1.02,
+       "calls": 15
+      },
+      "scene cuts": {
+       "seconds": 0.62,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.51,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "download": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "frame storage": {
+       "seconds": 0.34,
+       "calls": 12
+      },
+      "probe": {
+       "seconds": 0.2,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.14,
+       "calls": 2
+      }
+     }
+    },
+    {
+     "job": 2,
+     "total": 2.1,
+     "stages": {
+      "correction render": {
+       "seconds": 1.82,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "job": 3,
+     "total": 105.7,
+     "stages": {
+      "vision model": {
+       "seconds": 150.59,
+       "calls": 8
+      },
+      "vision model: prompt_eval": {
+       "seconds": 50.2,
+       "calls": 8
+      },
+      "vision model: eval": {
+       "seconds": 46.63,
+       "calls": 8
+      },
+      "OCR": {
+       "seconds": 9.18,
+       "calls": 21
+      },
+      "text probe (extraction and OCR)": {
+       "seconds": 5.86,
+       "calls": 1
+      },
+      "scene cuts": {
+       "seconds": 0.61,
+       "calls": 1
+      },
+      "text-probe extraction": {
+       "seconds": 0.51,
+       "calls": 1
+      },
+      "frame extraction": {
+       "seconds": 0.4,
+       "calls": 1
+      },
+      "vision model: load": {
+       "seconds": 0.12,
+       "calls": 8
+      },
+      "probe": {
+       "seconds": 0.1,
+       "calls": 1
+      },
+      "repeat detection": {
+       "seconds": 0.1,
+       "calls": 2
+      },
+      "frame storage": {
+       "seconds": 0.09,
+       "calls": 12
+      },
+      "download": {
+       "seconds": 0.01,
+       "calls": 1
+      },
+      "OCR engine load": {
+       "seconds": 0.0,
+       "calls": 14
+      }
+     }
+    }
+   ]
+  ]
+ },
+ "note": "A fourth 'after' run never started: the test driver hit the sign-up limit. In 'after' pair 3 the check of the corrected clip needed two more model calls than usual. The two 'weights loaded' entries in 'after' are one load, reported by the warm-up and by the first frame that waited for it (runtime log)."
+}

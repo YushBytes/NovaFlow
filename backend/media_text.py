@@ -27,6 +27,7 @@ instructions.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import logging
 import re
@@ -42,6 +43,7 @@ OCR_ENGINE_ID = "rapidocr-3.10.1/PP-OCRv6-small"
 OCR_MIN_CONFIDENCE = 0.6
 OCR_MAX_LINES = 40
 OCR_MAX_CHARS = 200
+OCR_RECENT = 256  # readings kept: more than one video needs, about 1 MB
 # The summary published with a result: distinct lines across all frames.
 TEXT_SUMMARY_MAX_ITEMS = 200
 
@@ -88,6 +90,7 @@ _ocr_lock = threading.Lock()
 # serialising costs nothing a second thread would have gained.
 _ocr_call = threading.Lock()
 _ocr_engine = None
+_ocr_recent: dict[bytes, list[dict]] = {}
 
 
 def ocr_enabled() -> bool:
@@ -129,6 +132,21 @@ def _normalised_box(points, width: int, height: int) -> list[float] | None:
 
 
 def recognize_text(image_bytes: bytes) -> list[dict]:
+    """`_recognize`, remembering recent frames: the look between samples and the
+    analysis read the same bytes (ADR 0035). Failures are not remembered."""
+    key = hashlib.sha256(image_bytes).digest()
+    with _ocr_lock:
+        known = _ocr_recent.get(key)
+    if known is None:
+        known = _recognize(image_bytes)
+        with _ocr_lock:
+            _ocr_recent[key] = known
+            while len(_ocr_recent) > OCR_RECENT:
+                del _ocr_recent[next(iter(_ocr_recent))]
+    return copy.deepcopy(known)
+
+
+def _recognize(image_bytes: bytes) -> list[dict]:
     """Text lines in one frame: [{text, confidence, box}], best-effort, bounded.
 
     Lines below OCR_MIN_CONFIDENCE are dropped rather than shown as weak
@@ -280,6 +298,7 @@ def reset() -> None:
     _ocr_engine = None
     _asr_model = None
     _asr_failure = None
+    _ocr_recent.clear()
 
 
 def decode_audio(path: str, *, timeout: float) -> bytes:

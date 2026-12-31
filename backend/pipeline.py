@@ -502,6 +502,8 @@ async def _run_claimed(record, claim_id, monitor, provider, work_dir: Path) -> d
     except extractor.ExtractionError as exc:
         await _terminal(record, claim_id, JobState.FAILED, str(exc), stage="validation")
         return failed
+    if hasattr(provider, "warm_up"):
+        asyncio.get_running_loop().run_in_executor(None, provider.warm_up, policy, brand_names)
     audio = None
     if media.has_audio:
         try:

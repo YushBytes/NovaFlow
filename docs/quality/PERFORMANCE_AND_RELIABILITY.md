@@ -4,7 +4,7 @@
 > current timings, memory and API latency.
 
 **Host:** one Windows 11 laptop (Ryzen 5 5600H). Ollama offloads about 62% of
-`qwen3.5:4b` to the integrated Radeon GPU (`ollama ps`: "38%/62% CPU/GPU",
+`qwen3.5:4b` to the Radeon RX 5500M (`ollama ps`: "38%/62% CPU/GPU",
 corrected 2026-12-23; earlier text said CPU-only). Docker Desktop, the local
 Compose stack (single API process, single worker).
 

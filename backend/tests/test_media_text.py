@@ -362,13 +362,38 @@ def test_concurrent_frames_never_run_the_ocr_engine_at_the_same_time(monkeypatch
         return SimpleNamespace(txts=(), scores=(), boxes=None)
 
     monkeypatch.setattr(media_text, "_ocr", lambda: engine)
-    threads = [threading.Thread(target=media_text.recognize_text, args=(real_png(),))
-               for _ in range(4)]
+    threads = [threading.Thread(target=media_text.recognize_text, args=(real_png(width=16 + n),))
+               for n in range(4)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
     assert peak[0] == 1
+
+
+def test_a_frame_is_read_once_and_each_caller_gets_its_own_copy(monkeypatch):
+    from conftest import real_png
+
+    reads = []
+    monkeypatch.setattr(media_text, "_recognize", lambda data: reads.append(data) or [{"text": "SALE"}])
+    frame = real_png()
+    media_text.recognize_text(frame)[0]["text"] = "changed by a caller"
+    assert media_text.recognize_text(frame) == [{"text": "SALE"}]
+    assert len(reads) == 1
+    for n in range(media_text.OCR_RECENT + 5):
+        media_text.recognize_text(b"%d" % n)
+    assert len(media_text._ocr_recent) == media_text.OCR_RECENT
+
+
+def test_a_failed_reading_is_tried_again(monkeypatch):
+    def broken(_data):
+        raise media_text.MediaTextError("no engine")
+
+    monkeypatch.setattr(media_text, "_recognize", broken)
+    with pytest.raises(media_text.MediaTextError):
+        media_text.recognize_text(b"frame")
+    monkeypatch.setattr(media_text, "_recognize", lambda _data: [{"text": "SALE"}])
+    assert media_text.recognize_text(b"frame") == [{"text": "SALE"}]
 
 
 # --- phrase normalization (ADR 0020 addendum, phrase-norm-v1) -----------------
