@@ -224,6 +224,13 @@ def _kill(process) -> None:
         logger.warning("Could not cleanly stop an FFmpeg subprocess")
 
 
+# The containers behind ALLOWED_VIDEO_EXTENSIONS, by FFmpeg demuxer name. Without
+# this FFmpeg picks a demuxer from the bytes, so a text script renamed .mp4
+# (ffconcat) is opened and its file list followed (D-018). Everything decoded
+# later is the same version-pinned file, so this one gate covers those reads.
+CONTAINERS = "mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi"
+
+
 def probe_media(path: str, *, timeout: float | None = None) -> MediaInfo:
     """Read container and stream metadata with ffprobe, under a time limit.
 
@@ -234,7 +241,7 @@ def probe_media(path: str, *, timeout: float | None = None) -> MediaInfo:
 
     limit = timeout if timeout is not None else config.load_ffprobe_timeout_seconds()
     code, output = _run_supervised(
-        ["ffprobe", "-v", "error", "-print_format", "json",
+        ["ffprobe", "-v", "error", "-format_whitelist", CONTAINERS, "-print_format", "json",
          "-show_format", "-show_streams", str(path)],
         timeout=limit, should_stop=None, stderr_path=None, capture_stdout=True,
     )

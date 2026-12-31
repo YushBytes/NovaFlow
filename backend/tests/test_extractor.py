@@ -299,3 +299,18 @@ def test_a_sample_is_the_picture_at_its_label_not_half_a_second_later(tmp_path):
 def test_scene_cuts_are_measured_at_the_exact_frame(tmp_path):
     video = make_video(tmp_path / "c.mp4", seconds=4, audio=False, color_per_second=True)
     assert extractor.scene_cuts(str(video), timeout=60) == pytest.approx([1.0, 2.0, 3.0], abs=0.01)
+
+
+@requires_ffmpeg
+@pytest.mark.parametrize("disguise", ["ffconcat version 1.0\nfile real.mp4\nduration 1\n",
+                                      "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXTINF:1,\nreal.mp4\n#EXT-X-ENDLIST\n"])
+def test_a_script_renamed_mp4_cannot_make_ffmpeg_open_another_file(tmp_path, disguise):
+    """D-018: FFmpeg chose the demuxer from the bytes, so a renamed ffconcat
+    script was opened and the file it names was read."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=64x64:duration=1",
+                    str(tmp_path / "real.mp4")], check=True)
+    upload = tmp_path / "upload.mp4"
+    upload.write_text(disguise)
+    with pytest.raises(extractor.ExtractionError):
+        extractor.probe_media(str(upload))
+    assert extractor.probe_media(str(tmp_path / "real.mp4")).width == 64
