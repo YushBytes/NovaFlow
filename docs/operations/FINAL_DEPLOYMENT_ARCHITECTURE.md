@@ -53,7 +53,7 @@ generation was not run under emulation.
 ### Inference speed without a GPU
 
 **Correction.** The laptop figures in earlier reports were **not**
-CPU-only. `ollama ps` shows "38%/62% CPU/GPU": the integrated Radeon GPU
+CPU-only. `ollama ps` shows "38%/62% CPU/GPU": the Radeon RX 5500M
 does most of the work. Oracle A1 has no GPU, so here is one real 896 px
 frame, uncached, with `num_gpu: 0`, on the Ryzen 5 5600H:
 
@@ -145,7 +145,7 @@ worker → Ollama qwen3.5:4b (loopback / internal only)
 ```
 
 - **Host 1, laptop (available now):** scheduled live sessions. Fastest
-  host: the integrated GPU assists, about 24 s per frame.
+  host: the RX 5500M assists, about 24 s per frame.
 - **Host 2, Oracle A1 (optional, after you create the account):** always
   on, slow (minutes per frame), same profile.
 - **Portfolio page (always on):**

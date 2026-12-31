@@ -5,20 +5,9 @@ Provider facts come from the official pages linked below, read on
 2026-12-23. Free tiers change often, so re-check before acting. "Not
 stated" means the official page was silent.
 
-> **Update, 2026-12-31: a live demo that is open to anyone.** Read on the
-> official pages that day.
->
-> | Host | Cost | Fit |
-> | :-- | :-- | :-- |
-> | Laptop + Quick Tunnel, `start --guest` | $0 | Works only while the laptop is on, and visitors must be on the email list |
-> | [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) A1, 2 OCPU, 12 GB | $0, needs an account | Enough memory; speed on ARM is unmeasured; Oracle may reclaim an idle machine |
-> | [Hugging Face Spaces](https://huggingface.co/docs/hub/main/spaces-overview.md), T4 small (4 vCPU, 15 GB, 16 GB GPU) | $0.40 an hour, plus a paid plan to create a Docker Space | Fastest route to a GPU; disk is not persistent, and the stack must be packed into one container |
-> | [Cloud Run](https://cloud.google.com/run/pricing) with an L4 GPU | billed by the second, GPU plus CPU and memory | Stops costing when idle, but the queue worker polls and the stores need a home, so it is the largest change |
-> | Rented GPU server with Docker Compose | set by the provider; not researched | Smallest change: the demo profile runs as it is |
->
-> **Recommendation:** a rented GPU server started for the weeks of a job search,
-> with a fixed monthly ceiling. It runs `compose.demo.yaml` unchanged. This needs
-> the owner's account, budget and approval; nothing was provisioned.
+> **Paid options and costs per visit** are compared in
+> [HOSTING_COMPARISON.md](HOSTING_COMPARISON.md) (2026-12-31), which replaces the
+> recommendation that stood here.
 
 ## 1. What NovaFlow actually needs (measured on this host)
 
